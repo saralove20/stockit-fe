@@ -38,3 +38,7 @@ __screenshots__/
 
 # Vite
 *.timestamp-*-*.mjs
+
+# AI 개발 도구 로컬 상태
+.bkit/
+.claude/settings.local.json
