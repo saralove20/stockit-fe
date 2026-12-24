@@ -485,9 +485,9 @@ docker run -p 80:80 stockit-frontend:latest
 ### 환경 변수
 
 ```env
-VITE_API_BASE_URL=https://api.stockit.com
-VITE_WS_URL=wss://api.stockit.com
-VITE_APP_ENV=production
+# 비워 두면 현재 주소의 /api 로 요청합니다. (로컬에서는 Vite 프록시가 localhost:8080 으로 전달)
+# 백엔드 주소가 다를 때만 설정합니다.
+VITE_API_BASE=https://api.stockit.com
 ```
 
 ---
