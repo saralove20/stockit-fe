@@ -167,7 +167,7 @@ export const useEsgStore = defineStore('esg', () => {
    */
   // BE material.material_group 어휘 → FE MATERIAL_FACTORS group 키 정규화 매핑.
   //  - BE 는 ProductMasterService.MATERIAL_GROUP_NATURAL='NATURAL' 상수 호환을 위해 'NATURAL' 사용
-  //  - FE 는 'NATURAL_SINGLE' 키로 통일 (esgScore.js MATERIAL_FACTORS / computeCarbonReductionByGroup)
+  //  - FE 는 'NATURAL_SINGLE' 키로 통일 (esgScore.js MATERIAL_FACTORS)
   //  - 미매핑 그룹은 그대로 통과 (SYNTHETIC, BLEND)
   const GROUP_NORMALIZATION = {
     NATURAL: 'NATURAL_SINGLE',

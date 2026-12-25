@@ -3,7 +3,7 @@ import { ref, computed, onMounted, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import {
   ArrowLeft, RefreshCw, Leaf, Recycle, ShieldCheck,
-  TrendingUp, Award, Filter, Sprout, Calendar,
+  Award, Filter, Sprout, Calendar,
   Info, X, Heart,
 } from 'lucide-vue-next'
 import AppLayout from '@/components/common/AppLayout.vue'

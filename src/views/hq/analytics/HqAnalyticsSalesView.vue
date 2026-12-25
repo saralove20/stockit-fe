@@ -6,13 +6,10 @@ import { getInfrastructures } from '@/api/hq/infrastructure.js'
 import { getCategories } from '@/api/hq/category.js'
 import {
   BarChart3,
-  ShoppingBag,
   TrendingUp,
   Award,
   Filter,
-  PieChart,
   Search,
-  Store,
 } from 'lucide-vue-next'
 import AppLayout from '@/components/common/AppLayout.vue'
 import LineChart from '@/components/common/charts/LineChart.vue'

@@ -9,7 +9,6 @@ import {
 import AppLayout from '@/components/common/AppLayout.vue'
 import DoughnutChart from '@/components/common/charts/DoughnutChart.vue'
 import BarChart from '@/components/common/charts/BarChart.vue'
-import { extractErrorMessage } from '@/api/axios.js'
 import { getCompanyWideInventories, getWarehouseTransfers } from '@/api/hq/inventory.js'
 import { purchaseOrderApi } from '@/api/hq/purchaseOrder.js'
 import { getInfrastructures } from '@/api/hq/infrastructure.js'
