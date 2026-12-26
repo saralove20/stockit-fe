@@ -85,7 +85,6 @@ watch(currentPage, () => loadPage())
 // 다른 페이지 (2, 3, ...) 에 있을 때는 사용자가 보던 위치 유지 (혼란 방지).
 // store.totalElements 는 ref 라서 watch trigger 가 안정적 (storeToRefs 로 unwrap).
 watch(storeTotal, (newVal, oldVal) => {
-  console.log('[HqNotificationView] store.totalElements 변화:', oldVal, '→', newVal)  // 디버그
   if (newVal > oldVal && currentPage.value === 1) {
     loadPage()
   }

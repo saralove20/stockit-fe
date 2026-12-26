@@ -150,9 +150,3 @@ export const roleHomeMap = {
   store: '/store/dashboard',
   warehouse: '/warehouse/dashboard',
 }
-
-export const roleDisplayName = {
-  hq: '본사 관리자',
-  store: '매장 관리자',
-  warehouse: '물류 창고 관리자',
-}

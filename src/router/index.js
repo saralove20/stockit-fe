@@ -8,7 +8,6 @@ import SignupView from '@/views/user/SignupView.vue'
 import MyPageView from '@/views/user/MyPageView.vue'
 
 import StoreDashboardView from '@/views/store/dashboard/StoreDashboardView.vue'
-import StoreDashboardView2 from '@/views/store/dashboard/StoreDashboardView2.vue'
 import StorePosView from '@/views/store/sales/StorePosView.vue'
 import StoreSalesHistoryView from '@/views/store/sales/StoreSalesHistoryView.vue'
 import StoreOrderRequestView from '@/views/store/orders/StoreOrderRequestView.vue'
@@ -25,11 +24,6 @@ import WarehouseOutboundView from '@/views/warehouse/outbound/WarehouseOutboundV
 import WarehouseOutboundDetailView from '@/views/warehouse/outbound/WarehouseOutboundDetailView.vue'
 
 import OperationStatusView from '@/views/hq/dashboard/OperationStatusView.vue'
-import InventoryRiskView from '@/views/hq/dashboard/InventoryRiskView.vue'
-import InboundOutboundFlowView from '@/views/hq/dashboard/InboundOutboundFlowView.vue'
-import AlertCenterView from '@/views/hq/dashboard/AlertCenterView.vue'
-import AllTransactionsView from '@/views/hq/dashboard/AllTransactionsView.vue'
-import AllFlowTransactionsView from '@/views/hq/dashboard/AllFlowTransactionsView.vue'
 
 import HqCompanyWideInventoryView from '@/views/hq/inventory/HqCompanyWideInventoryView.vue'
 import HqWarehouseInventoryComparisonView from '@/views/hq/inventory/HqWarehouseInventoryComparisonView.vue'
@@ -76,11 +70,6 @@ const router = createRouter({
     // 마이페이지 — 모든 권한 공통 (HQ/STORE/WAREHOUSE 동일 라우트, 페이지 내부에서 권한별 분기 표시)
     { path: '/mypage', name: 'mypage', component: MyPageView, meta: { requiresAuth: true } },
     { path: '/hq/dashboard', name: 'hq-dashboard', component: OperationStatusView, meta: { requiresAuth: true, role: 'hq' } },
-    { path: '/hq/dashboard/inventory-risk', name: 'hq-dashboard-inventory-risk', component: InventoryRiskView, meta: { requiresAuth: true, role: 'hq' } },
-    { path: '/hq/dashboard/flow', name: 'hq-dashboard-flow', component: InboundOutboundFlowView, meta: { requiresAuth: true, role: 'hq' } },
-    { path: '/hq/dashboard/flow/all', name: 'hq-dashboard-flow-all', component: AllFlowTransactionsView, meta: { requiresAuth: true, role: 'hq' } },
-    { path: '/hq/dashboard/alerts', name: 'hq-dashboard-alerts', component: AlertCenterView, meta: { requiresAuth: true, role: 'hq' } },
-    { path: '/hq/dashboard/transactions', name: 'hq-dashboard-transactions', component: AllTransactionsView, meta: { requiresAuth: true, role: 'hq' } },
 
     { path: '/hq/inventory', redirect: { name: 'hq-inventory-company-wide' } },
     { path: '/hq/inventory/company-wide', name: 'hq-inventory-company-wide', component: HqCompanyWideInventoryView, meta: { requiresAuth: true, role: 'hq' } },
@@ -160,15 +149,12 @@ const router = createRouter({
     { path: '/hq/circular-inventory/sales/history/:saleId', name: 'hq-circular-inventory-sales-history-detail', component: HqCircularStockSalesDetailView, meta: { requiresAuth: true, role: 'hq' } },
     { path: '/hq/accounts', name: 'hq-accounts', component: AccountListView, meta: { requiresAuth: true, role: 'hq' } },
     { path: '/hq/accounts/approvals', name: 'hq-account-approvals', component: AccountApprovalView, meta: { requiresAuth: true, role: 'hq' } },
-    { path: '/hq/account/accountlist', name: 'hq-account-list', component: AccountListView, meta: { requiresAuth: true, role: 'hq' } },
-    { path: '/hq/account/approval', name: 'hq-account-approval', component: AccountApprovalView, meta: { requiresAuth: true, role: 'hq' } },
     { path: '/hq/esg', name: 'hq-esg', component: EsgDashBoardView, meta: { requiresAuth: true, role: 'hq' } },
     { path: '/hq/esg/tree-score', name: 'hq-esg-tree-score', component: EsgTreeScoreView, meta: { requiresAuth: true, role: 'hq' } },
     { path: '/hq/esg/carbon-price', name: 'hq-esg-carbon-price', component: EsgCarbonPriceView, meta: { requiresAuth: true, role: 'hq' } },
     { path: '/hq/notifications', name: 'hq-notifications', component: HqNotificationView, meta: { requiresAuth: true, role: 'hq' } },
 
     { path: '/store/dashboard', name: 'store-dashboard', component: StoreDashboardView, meta: { requiresAuth: true, role: 'store' } },
-    { path: '/store/dashboard2', name: 'store-dashboard2', component: StoreDashboardView2, meta: { requiresAuth: true, role: 'store' } },
     { path: '/store/pos', redirect: { name: 'store-sales-register' } },
     { path: '/store/sales/register', name: 'store-sales-register', component: StorePosView, meta: { requiresAuth: true, role: 'store' } },
     { path: '/store/sales/history', name: 'store-sales-history', component: StoreSalesHistoryView, meta: { requiresAuth: true, role: 'store' } },
