@@ -188,7 +188,6 @@ onMounted(async () => {
     :top-menus="storeMenus"
     :side-menus="salesMenus"
     v-model:active-side-menu="activeSubMenu"
-    @logout="handleLogout"
   >
     <div class="flex flex-col gap-4">
       <section class="border border-gray-300 bg-white p-4 shadow-sm">

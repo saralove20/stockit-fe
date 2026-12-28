@@ -248,6 +248,10 @@ const PlusCircleIcon = IconBase([
   { tag: 'path', attrs: { d: 'M12 8v8' } },
   { tag: 'path', attrs: { d: 'M8 12h8' } },
 ])
+const XIcon = IconBase([
+  { tag: 'path', attrs: { d: 'M18 6 6 18' } },
+  { tag: 'path', attrs: { d: 'm6 6 12 12' } },
+])
 const ChevronDownIcon = IconBase([{ tag: 'path', attrs: { d: 'm6 9 6 6 6-6' } }])
 const ChevronRightIcon = IconBase([{ tag: 'path', attrs: { d: 'm9 18 6-6-6-6' } }])
 const iconMap = {

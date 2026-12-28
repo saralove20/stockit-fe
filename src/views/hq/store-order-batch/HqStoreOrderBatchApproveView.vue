@@ -76,11 +76,6 @@ function showFeedback(message, type = 'info') {
   feedbackType.value = type
 }
 
-function handleLogout() {
-  auth.logout()
-  router.push('/dev-login')
-}
-
 watch(selectedRegion, () => {
   if (!selectedStoreCode.value) return
   const selected = storeRows.value.find((s) => s.code === selectedStoreCode.value)
@@ -179,7 +174,6 @@ onMounted(async () => {
     :active-top-menu="activeTopMenu"
     :top-menus="hqMenus"
     :side-menus="[]"
-    @logout="handleLogout"
   >
     <div class="flex flex-col gap-6">
       <section class="border border-gray-300 bg-white p-4 shadow-sm">
