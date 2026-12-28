@@ -5,7 +5,7 @@ import WarehouseInboundConfirmModal from '@/components/warehouse/inbound/Warehou
 import WarehouseInboundDetailPanel from '@/components/warehouse/inbound/WarehouseInboundDetailPanel.vue'
 import { SearchIcon } from '@/components/warehouse/inbound/icons.js'
 import { roleMenus } from '@/config/roleMenus.js'
-import { useToast } from '@/composables/useToast.js'
+import { useToast } from '@/composables/common/useToast.js'
 import { useWarehouseStatusFormat } from '@/composables/warehouse/useWarehouseStatusFormat.js'
 import { useWarehouseInboundStore } from '@/stores/warehouse/warehouseInbound.js'
 import { useWarehouseStockStore } from '@/stores/warehouse/warehouseStock.js'

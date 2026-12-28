@@ -23,7 +23,7 @@ import {
 import AppLayout from '@/components/common/AppLayout.vue'
 import { roleMenus, roleHomeMap } from '@/config/roleMenus.js'
 import { useAuthStore } from '@/stores/common/auth.js'
-import { useLogout } from '@/composables/useLogout.js'
+import { useLogout } from '@/composables/common/useLogout.js'
 import { userApi } from '@/api/user/user.js'
 import { extractErrorMessage } from '@/api/axios.js'
 

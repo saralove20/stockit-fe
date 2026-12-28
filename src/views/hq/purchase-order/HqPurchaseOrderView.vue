@@ -9,7 +9,7 @@ import { PlusIcon, TruckIcon, ZapIcon } from '@/components/hq/purchase-order/ico
 import PurchaseOrderCancelModal from '@/components/hq/purchase-order/PurchaseOrderCancelModal.vue'
 import PurchaseOrderDetailPanel from '@/components/hq/purchase-order/PurchaseOrderDetailPanel.vue'
 import PaginationNav from '@/components/common/PaginationNav.vue'
-import { useStatusFormat } from '@/composables/hq/purchaseOrder/useStatusFormat.js'
+import { useStatusFormat } from '@/composables/hq/purchase-order/useStatusFormat.js'
 
 const router = useRouter()
 const auth = useAuthStore()

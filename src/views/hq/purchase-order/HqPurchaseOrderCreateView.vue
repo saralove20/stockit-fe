@@ -13,8 +13,8 @@ import PurchaseOrderCatalog from '@/components/hq/purchase-order/PurchaseOrderCa
 import PurchaseOrderConfirmModal from '@/components/hq/purchase-order/PurchaseOrderConfirmModal.vue'
 import PurchaseOrderFloatingBar from '@/components/hq/purchase-order/PurchaseOrderFloatingBar.vue'
 import PurchaseOrderSubmitConfirmModal from '@/components/hq/purchase-order/PurchaseOrderSubmitConfirmModal.vue'
-import { useToast } from '@/composables/useToast.js'
-import { usePurchaseOrderDraft } from '@/composables/hq/purchaseOrder/useDraft.js'
+import { useToast } from '@/composables/common/useToast.js'
+import { usePurchaseOrderDraft } from '@/composables/hq/purchase-order/useDraft.js'
 
 const router = useRouter()
 const route = useRoute()

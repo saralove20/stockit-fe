@@ -1,5 +1,5 @@
 /**
- * public/infrastructure.js — 비로그인 공개 인프라 조회 (회원가입용)
+ * signupLocation.js — 회원가입 시 소속 매장·창고 목록 조회 (비로그인)
  *
  * BE 엔드포인트:
  *   GET /api/public/infrastructures        — 매장/창고 목록 (active만), type+region 필터
@@ -16,7 +16,7 @@
 
 import { apiClient, unwrap } from '../axios.js'
 
-export const publicInfrastructureApi = {
+export const signupLocationApi = {
   /**
    * 비로그인 인프라 목록 조회.
    * @param {{ type?: 'STORE'|'WAREHOUSE', region?: string }} opts
