@@ -7,7 +7,7 @@ import {
 } from 'lucide-vue-next'
 import AppLayout from '@/components/common/AppLayout.vue'
 import { roleMenus } from '@/config/roleMenus.js'
-import { useAuthStore } from '@/stores/auth.js'
+import { useAuthStore } from '@/stores/common/auth.js'
 import { carbonPriceApi } from '@/api/hq/esg.js'
 import { extractErrorMessage } from '@/api/axios.js'
 

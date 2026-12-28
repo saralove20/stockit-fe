@@ -11,9 +11,9 @@ import SalesRegisterFinalReviewModal from '@/components/hq/circular-stock/sales-
 import DonationStep2DoneeSection from '@/components/hq/circular-stock/sales-register/DonationStep2DoneeSection.vue'
 import SalesRegisterLeaveConfirmModal from '@/components/hq/circular-stock/sales-register/SalesRegisterLeaveConfirmModal.vue'
 import { roleMenus } from '@/config/roleMenus.js'
-import { useCircularStockBuyerStore } from '@/stores/hq/circularStock/circularStockBuyers.js'
-import { useCircularStockSaleStore } from '@/stores/hq/circularStock/circularStockSale.js'
-import { useCircularStockInventoryStore } from '@/stores/hq/circularStock/circularStockInventory.js'
+import { useCircularStockBuyerStore } from '@/stores/hq/circular-stock/circularStockBuyers.js'
+import { useCircularStockSaleStore } from '@/stores/hq/circular-stock/circularStockSale.js'
+import { useCircularStockInventoryStore } from '@/stores/hq/circular-stock/circularStockInventory.js'
 
 const router = useRouter()
 const buyerStore = useCircularStockBuyerStore()

@@ -3,9 +3,9 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import AppLayout from '@/components/common/AppLayout.vue'
 import { roleMenus } from '@/config/roleMenus.js'
-import { useAuthStore } from '@/stores/auth.js'
-import { usePurchaseOrderStore } from '@/stores/purchaseOrder.js'
-import { usePurchaseOrderCartStore } from '@/stores/hq/purchaseOrderCart.js'
+import { useAuthStore } from '@/stores/common/auth.js'
+import { usePurchaseOrderStore } from '@/stores/hq/purchase-order/purchaseOrder.js'
+import { usePurchaseOrderCartStore } from '@/stores/hq/purchase-order/purchaseOrderCart.js'
 import { ArrowLeftIcon } from '@/components/hq/purchase-order/icons.js'
 import PurchaseOrderBulkQtyModal from '@/components/hq/purchase-order/PurchaseOrderBulkQtyModal.vue'
 import PurchaseOrderCart from '@/components/hq/purchase-order/PurchaseOrderCart.vue'
@@ -13,8 +13,8 @@ import PurchaseOrderCatalog from '@/components/hq/purchase-order/PurchaseOrderCa
 import PurchaseOrderConfirmModal from '@/components/hq/purchase-order/PurchaseOrderConfirmModal.vue'
 import PurchaseOrderFloatingBar from '@/components/hq/purchase-order/PurchaseOrderFloatingBar.vue'
 import PurchaseOrderSubmitConfirmModal from '@/components/hq/purchase-order/PurchaseOrderSubmitConfirmModal.vue'
-import { useToast } from '@/composables/useToast.js'
-import { usePurchaseOrderDraft } from '@/composables/hq/purchaseOrder/useDraft.js'
+import { useToast } from '@/composables/common/useToast.js'
+import { usePurchaseOrderDraft } from '@/composables/hq/purchase-order/useDraft.js'
 
 const router = useRouter()
 const route = useRoute()

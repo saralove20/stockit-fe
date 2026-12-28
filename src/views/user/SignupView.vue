@@ -2,7 +2,7 @@
 import { ref, computed, watch } from 'vue'
 import { ShieldCheck, UserPlus, Store, Warehouse, Building2 } from 'lucide-vue-next'
 import { userApi } from '@/api/user/user.js'
-import { publicInfrastructureApi } from '@/api/public/infrastructure.js'
+import { signupLocationApi } from '@/api/user/signupLocation.js'
 
 
 const form = ref({
@@ -19,7 +19,7 @@ const form = ref({
 })
 
 /**
- * 회원가입 시 선택 가능한 지점 인프라 — BE 동적 로드 (publicInfrastructureApi).
+ * 회원가입 시 선택 가능한 지점 인프라 — BE 동적 로드 (signupLocationApi).
  *  GET /api/public/infrastructures?type=STORE|WAREHOUSE&region=서울
  *   → [{ code, locationType, name, region }]
  */
@@ -74,7 +74,7 @@ watch([() => form.value.role, () => form.value.region], async ([role, regionCode
   infraLoading.value = true
   infraError.value = ''
   try {
-    const list = await publicInfrastructureApi.list({ type, region })
+    const list = await signupLocationApi.list({ type, region })
     infrastructures.value = Array.isArray(list) ? list : []
   } catch (err) {
     console.error('[SignupView] 인프라 목록 로드 실패:', err)

@@ -4,15 +4,15 @@ import { useRoute, useRouter } from 'vue-router'
 import { Building2, ChevronDown, CircleDollarSign, Heart, Info, Scale, Settings2, Shirt, Tag, Truck } from 'lucide-vue-next'
 import AppLayout from '@/components/common/AppLayout.vue'
 import { roleMenus } from '@/config/roleMenus.js'
-import { useCircularStockSaleStore } from '@/stores/hq/circularStock/circularStockSale.js'
+import { useCircularStockSaleStore } from '@/stores/hq/circular-stock/circularStockSale.js'
 import { getCircularSales } from '@/api/hq/circularSale.js'
 import { circularBuyerApi } from '@/api/hq/circularBuyer.js'
 import {
   circularSaleOutboundStatusBadgeClass,
   circularSaleOutboundStatusLabel,
-} from '@/stores/hq/circularStock/circularStockCommon.js'
-import { MATERIAL_FACTORS } from '@/utils/esgMaterialFactors.js'
-import { useEsgStore } from '@/stores/esg.js'
+} from '@/stores/hq/circular-stock/circularStockCommon.js'
+import { MATERIAL_FACTORS } from '@/constants/esgMaterials.js'
+import { useEsgStore } from '@/stores/hq/esg.js'
 
 const route = useRoute()
 const router = useRouter()

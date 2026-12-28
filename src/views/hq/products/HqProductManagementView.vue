@@ -3,7 +3,7 @@ import { computed, h, onMounted, ref, watch } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import AppLayout from '@/components/common/AppLayout.vue'
 import { roleMenus } from '@/config/roleMenus.js'
-import { useAuthStore } from '@/stores/auth.js'
+import { useAuthStore } from '@/stores/common/auth.js'
 import { deleteCategory, getCategories, getCategory, updateCategory } from '@/api/hq/category.js'
 import { vendorApi } from '@/api/hq/vendor.js'
 import {

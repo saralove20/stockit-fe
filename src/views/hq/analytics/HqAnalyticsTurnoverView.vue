@@ -5,7 +5,7 @@ import { Repeat } from 'lucide-vue-next'
 import AppLayout from '@/components/common/AppLayout.vue'
 import ChartTooltip from '@/components/common/charts/ChartTooltip.vue'
 import { roleMenus } from '@/config/roleMenus.js'
-import { useAuthStore } from '@/stores/auth.js'
+import { useAuthStore } from '@/stores/common/auth.js'
 import { turnoverAnalyticsApi } from '@/api/hq/analytics.js'
 import { getInfrastructures } from '@/api/hq/infrastructure.js'
 

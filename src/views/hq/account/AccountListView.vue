@@ -15,7 +15,7 @@ import {
 } from 'lucide-vue-next'
 import AppLayout from '@/components/common/AppLayout.vue'
 import { roleMenus } from '@/config/roleMenus.js'
-import { useAuthStore } from '@/stores/auth.js'
+import { useAuthStore } from '@/stores/common/auth.js'
 import { accountApi } from '@/api/hq/account.js'
 import { extractErrorMessage } from '@/api/axios.js'
 const auth = useAuthStore()

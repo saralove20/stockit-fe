@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { Building2, Eye, EyeOff, Hash, Leaf, LockKeyhole, ShieldCheck, Store, Warehouse } from 'lucide-vue-next'
-import { useAuthStore } from '@/stores/auth.js'
+import { useAuthStore } from '@/stores/common/auth.js'
 
 const router = useRouter()
 const auth = useAuthStore()

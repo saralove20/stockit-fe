@@ -4,7 +4,7 @@ import { Info } from 'lucide-vue-next'
 import AppLayout from '@/components/common/AppLayout.vue'
 import PaginationNav from '@/components/common/PaginationNav.vue'
 import { roleMenus } from '@/config/roleMenus.js'
-import { useAuthStore } from '@/stores/auth.js'
+import { useAuthStore } from '@/stores/common/auth.js'
 import { convertCircularCandidates, getCircularCandidates, refreshCircularCandidates } from '@/api/hq/inventory.js'
 import { getInfrastructures } from '@/api/hq/infrastructure.js'
 

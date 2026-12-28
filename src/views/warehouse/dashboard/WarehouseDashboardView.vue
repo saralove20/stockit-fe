@@ -9,9 +9,9 @@ import {
 } from 'lucide-vue-next'
 import AppLayout from '@/components/common/AppLayout.vue'
 import { roleMenus } from '@/config/roleMenus.js'
-import { useAuthStore } from '@/stores/auth.js'
+import { useAuthStore } from '@/stores/common/auth.js'
 import { useWarehouseDashboardStore } from '@/stores/warehouse/warehouseDashboard.js'
-import { useVendorStore } from '@/stores/vendor.js'
+import { useVendorStore } from '@/stores/hq/vendor.js'
 import { useWarehouseStockStore } from '@/stores/warehouse/warehouseStock.js'
 
 const router = useRouter()

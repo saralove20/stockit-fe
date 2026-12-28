@@ -3,7 +3,7 @@ import { computed, onMounted, ref } from 'vue'
 import AppLayout from '@/components/common/AppLayout.vue'
 import CircularStockInventoryBrowseSection from '@/components/hq/circular-stock/CircularStockInventoryBrowseSection.vue'
 import { roleMenus } from '@/config/roleMenus.js'
-import { useCircularStockInventoryStore } from '@/stores/hq/circularStock/circularStockInventory.js'
+import { useCircularStockInventoryStore } from '@/stores/hq/circular-stock/circularStockInventory.js'
 
 const inventoryStore = useCircularStockInventoryStore()
 const hqMenus = roleMenus.hq

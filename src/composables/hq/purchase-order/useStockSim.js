@@ -1,5 +1,5 @@
 import { computed } from 'vue'
-import { usePurchaseOrderStore } from '@/stores/purchaseOrder.js'
+import { usePurchaseOrderStore } from '@/stores/hq/purchase-order/purchaseOrder.js'
 
 /**
  * 본사 발주 카탈로그 행의 재고 보조 함수.

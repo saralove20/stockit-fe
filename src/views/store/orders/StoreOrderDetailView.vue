@@ -8,8 +8,9 @@ import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import AppLayout from '@/components/common/AppLayout.vue'
 import { roleMenus } from '@/config/roleMenus.js'
-import { useAuthStore } from '@/stores/auth.js'
-import { formatDateTime, storeInboundStatusClass, storeOrderStatusClass } from '@/features/store/common/ui.js'
+import { useAuthStore } from '@/stores/common/auth.js'
+import { formatDateTime } from '@/utils/date.js'
+import { storeInboundStatusClass, storeOrderStatusClass } from '@/utils/storeFormat.js'
 import { cancelStoreOrder, getStoreOrderDetail } from '@/api/store/orders.js'
 
 /**

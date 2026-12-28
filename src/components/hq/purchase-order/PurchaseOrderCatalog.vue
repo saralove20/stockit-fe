@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref, toRef, watch } from 'vue'
-import { usePurchaseOrderStore } from '@/stores/purchaseOrder.js'
-import { usePurchaseOrderStockSim } from '@/composables/hq/purchaseOrder/useStockSim.js'
+import { usePurchaseOrderStore } from '@/stores/hq/purchase-order/purchaseOrder.js'
+import { usePurchaseOrderStockSim } from '@/composables/hq/purchase-order/useStockSim.js'
 import { SearchIcon } from '@/components/hq/purchase-order/icons.js'
 import PaginationNav from '@/components/common/PaginationNav.vue'
 

@@ -5,7 +5,7 @@ import AppLayout from '@/components/common/AppLayout.vue'
 import { roleMenus } from '@/config/roleMenus.js'
 import { getWarehouseOutboundList } from '@/api/warehouse/outbound.js'
 import { extractErrorMessage } from '@/api/axios.js'
-import { formatDateTime } from '@/features/store/common/ui.js'
+import { formatDateTime } from '@/utils/date.js'
 
 const router = useRouter()
 

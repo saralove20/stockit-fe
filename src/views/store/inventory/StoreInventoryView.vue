@@ -5,7 +5,7 @@ import PaginationNav from '@/components/common/PaginationNav.vue'
 import InventoryModeToggle from '@/components/common/InventoryModeToggle.vue'
 import { roleMenus } from '@/config/roleMenus.js'
 import { STORE_CATEGORY_MAP } from '@/constants/storeCategoryMap.js'
-import { useAuthStore } from '@/stores/auth.js'
+import { useAuthStore } from '@/stores/common/auth.js'
 import {
   getStoreInventories,
   getStoreInventorySkus,

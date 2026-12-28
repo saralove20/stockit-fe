@@ -18,7 +18,7 @@ import {
   notificationApi,
   subscribeNotificationStream,
   closeNotificationStreamBeacon,
-} from '@/api/notification.js'
+} from '@/api/common/notification.js'
 
 export const useNotificationStore = defineStore('notification', () => {
   const notifications = ref([])           // 최신순 (id desc)

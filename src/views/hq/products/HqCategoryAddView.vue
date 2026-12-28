@@ -4,7 +4,7 @@ import { useRouter } from 'vue-router'
 import { ArrowLeft, ChevronRight, Tags } from 'lucide-vue-next'
 import AppLayout from '@/components/common/AppLayout.vue'
 import { roleMenus } from '@/config/roleMenus.js'
-import { useAuthStore } from '@/stores/auth.js'
+import { useAuthStore } from '@/stores/common/auth.js'
 import { createCategory, getCategories } from '@/api/hq/category.js'
 
 const router = useRouter()

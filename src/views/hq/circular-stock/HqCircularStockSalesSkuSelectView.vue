@@ -6,8 +6,8 @@ import AppLayout from '@/components/common/AppLayout.vue'
 import CircularStockInventoryBrowseSection from '@/components/hq/circular-stock/CircularStockInventoryBrowseSection.vue'
 import SalesRegisterLeaveConfirmModal from '@/components/hq/circular-stock/sales-register/SalesRegisterLeaveConfirmModal.vue'
 import { roleMenus } from '@/config/roleMenus.js'
-import { useCircularStockSaleStore } from '@/stores/hq/circularStock/circularStockSale.js'
-import { useCircularStockInventoryStore } from '@/stores/hq/circularStock/circularStockInventory.js'
+import { useCircularStockSaleStore } from '@/stores/hq/circular-stock/circularStockSale.js'
+import { useCircularStockInventoryStore } from '@/stores/hq/circular-stock/circularStockInventory.js'
 import { getInfrastructures } from '@/api/hq/infrastructure.js'
 
 const router = useRouter()

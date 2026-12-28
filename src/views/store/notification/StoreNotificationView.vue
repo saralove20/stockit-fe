@@ -3,7 +3,7 @@ import { computed, onMounted, ref } from 'vue'
 import { Bell, Filter, RefreshCw } from 'lucide-vue-next'
 import AppLayout from '@/components/common/AppLayout.vue'
 import { roleMenus } from '@/config/roleMenus.js'
-import { useNotificationStore } from '@/stores/notification.js'
+import { useNotificationStore } from '@/stores/common/notification.js'
 
 const topMenus = roleMenus.store
 const activeTopMenu = computed(() => '알림')

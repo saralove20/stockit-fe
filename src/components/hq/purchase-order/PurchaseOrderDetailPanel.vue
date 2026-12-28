@@ -7,7 +7,7 @@ import {
   UserIcon,
   XIcon,
 } from '@/components/hq/purchase-order/icons.js'
-import { useStatusFormat } from '@/composables/hq/purchaseOrder/useStatusFormat.js'
+import { useStatusFormat } from '@/composables/hq/purchase-order/useStatusFormat.js'
 
 defineProps({
   order: { type: Object, required: true },

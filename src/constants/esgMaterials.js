@@ -1,11 +1,13 @@
 /**
- * esgScore.js — ESG 화면 공용 소재 상수 (탄소 계수 fallback, 차트 색상).
+ * esgMaterials.js — ESG 화면 공용 소재 상수 (탄소 계수 fallback, 차트 색상).
  *
  * 점수와 탄소 감축량은 BE 가 계산하고, FE 는 응답값을 그대로 표시한다.
  *
  * 사용처:
  *   - esgStore              : 소재 계수 초기값
  *   - EsgDashBoardView      : 소재 이름, 소재별 차트 색상
+ *   - EsgTreeScoreView      : 소재별 계수와 이름
+ *   - HqCircularStockSalesDetailView : 소재별 계수와 이름
  *   - HqAnalyticsVendorView : 소재별 차트 색상
  */
 

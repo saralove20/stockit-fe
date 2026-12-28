@@ -4,8 +4,8 @@ import { storeToRefs } from 'pinia'
 import { Bell, Filter, RefreshCw } from 'lucide-vue-next'
 import AppLayout from '@/components/common/AppLayout.vue'
 import { roleMenus } from '@/config/roleMenus.js'
-import { useNotificationStore } from '@/stores/notification.js'
-import { notificationApi } from '@/api/notification.js'
+import { useNotificationStore } from '@/stores/common/notification.js'
+import { notificationApi } from '@/api/common/notification.js'
 
 const topMenus = roleMenus.hq
 const activeTopMenu = computed(() => '알림')

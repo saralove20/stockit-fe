@@ -11,7 +11,7 @@
  * 응답: BaseResponse<T>. unwrap() 으로 result 만 추출.
  */
 
-import { apiClient, unwrap } from './axios.js'
+import { apiClient, unwrap } from '../axios.js'
 
 export const notificationApi = {
   /**

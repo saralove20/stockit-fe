@@ -7,10 +7,11 @@
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import AppLayout from '@/components/common/AppLayout.vue'
 import { roleMenus } from '@/config/roleMenus.js'
-import { useAuthStore } from '@/stores/auth.js'
+import { useAuthStore } from '@/stores/common/auth.js'
 import { useSalesStore } from '@/stores/store/storeSales.js'
 import { getSaleDetail, getSales } from '@/api/store/sales.js'
-import { buildHeadline, formatDateTime } from '@/features/store/common/ui.js'
+import { formatDateTime } from '@/utils/date.js'
+import { buildHeadline } from '@/utils/storeFormat.js'
 
 
 /**

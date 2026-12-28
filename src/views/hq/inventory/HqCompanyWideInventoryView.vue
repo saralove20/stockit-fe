@@ -2,7 +2,7 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import AppLayout from '@/components/common/AppLayout.vue'
 import PaginationNav from '@/components/common/PaginationNav.vue'
-import LocationTreeFilter from '@/components/common/LocationTreeFilter.vue'
+import LocationFilter from '@/components/hq/inventory/LocationFilter.vue'
 import InventoryModeToggle from '@/components/common/InventoryModeToggle.vue'
 import { roleMenus } from '@/config/roleMenus.js'
 import { getCompanyWideInventories, getCompanyWideInventorySkus, getCompanyWideInventorySkuFacets } from '@/api/hq/inventory.js'
@@ -75,7 +75,7 @@ const regionOptions = computed(() => {
   return [...set].sort((a, b) => a.localeCompare(b))
 })
 
-// LocationTreeFilter 에 넘길 옵션 — 지역 + 거점 유형 필터로 거른 후 전달.
+// LocationFilter 에 넘길 옵션 — 지역 + 거점 유형 필터로 거른 후 전달.
 const treeOptions = computed(() => {
   let list = locationOptionsRaw.value
   if (selectedRegion.value) list = list.filter(o => o.region === selectedRegion.value)
@@ -362,7 +362,7 @@ const statusClass = (status) => ({
 
           <div class="flex flex-col gap-1.5">
             <span class="text-[11px] font-black uppercase tracking-wider text-gray-400">거점 선택</span>
-            <LocationTreeFilter
+            <LocationFilter
               v-model="selectedLocationIds"
               :options="treeOptions"
               :placeholder="locationType ? `전체 ${locationType === 'WAREHOUSE' ? '창고' : '매장'}` : '전체'"
