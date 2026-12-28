@@ -15,7 +15,7 @@ import { roleMenus } from '@/config/roleMenus.js'
 import { useAuthStore } from '@/stores/common/auth.js'
 import { useEsgStore } from '@/stores/hq/esg.js'
 import { vendorAnalyticsApi } from '@/api/hq/analytics.js'
-import { MATERIAL_COLORS, MATERIAL_COLOR_FALLBACK } from '@/utils/esgScore.js'
+import { MATERIAL_COLORS, MATERIAL_COLOR_FALLBACK } from '@/constants/esgMaterials.js'
 
 const auth = useAuthStore()
 const esgStore = useEsgStore()

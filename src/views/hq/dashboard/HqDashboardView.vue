@@ -14,7 +14,7 @@ import { purchaseOrderApi } from '@/api/hq/purchaseOrder.js'
 import { getInfrastructures } from '@/api/hq/infrastructure.js'
 import { dashboardAnalyticsApi, vendorAnalyticsApi, salesAnalyticsApi } from '@/api/hq/analytics.js'
 import { roleMenus } from '@/config/roleMenus.js'
-import { getDefaultDateRange } from '@/views/hq/dashboard/dashboardData.js'
+import { getDefaultDateRange } from '@/utils/date.js'
 
 const router = useRouter()
 const hqMenus = roleMenus.hq

@@ -3,7 +3,7 @@ import { defineStore } from 'pinia'
 import { carbonPriceApi, scoreEventsApi, materialFactorsApi } from '@/api/hq/esg.js'
 // Phase 3 B 이관 후: 점수 합산/카본 분포는 BE 응답을 그대로 사용 → 계산 함수 import 폐기.
 // MATERIAL_FACTORS 만 시드 fallback 용으로 유지.
-import { MATERIAL_FACTORS } from '@/utils/esgScore.js'
+import { MATERIAL_FACTORS } from '@/constants/esgMaterials.js'
 
 // ESG 나무 단계 임계값 (Curved 곡선, 게임화 자연스러움)
 //  - Lv.1 ~ Lv.10 까지 10단계
@@ -62,7 +62,7 @@ export const useEsgStore = defineStore('esg', () => {
   const kocPriceError = ref(null)
 
   // Phase 1: 소재 환산 계수 마스터 (BE 응답 캐싱)
-  //  - shape: { COTTON: { label, group, factor }, ... } — FE esgScore.js 의 MATERIAL_FACTORS 와 동일 키 구조
+  //  - shape: { COTTON: { label, group, factor }, ... } — FE esgMaterials.js 의 MATERIAL_FACTORS 와 동일 키 구조
   //  - 초기값은 FE 상수로 시드 → BE 응답 도착 후 덮어씀 → 첫 페이지 로드 짧은 순간에도 산식 작동
   const materialFactors = ref({ ...MATERIAL_FACTORS })
   const materialFactorsLoaded = ref(false)
@@ -167,7 +167,7 @@ export const useEsgStore = defineStore('esg', () => {
    */
   // BE material.material_group 어휘 → FE MATERIAL_FACTORS group 키 정규화 매핑.
   //  - BE 는 ProductMasterService.MATERIAL_GROUP_NATURAL='NATURAL' 상수 호환을 위해 'NATURAL' 사용
-  //  - FE 는 'NATURAL_SINGLE' 키로 통일 (esgScore.js MATERIAL_FACTORS)
+  //  - FE 는 'NATURAL_SINGLE' 키로 통일 (esgMaterials.js MATERIAL_FACTORS)
   //  - 미매핑 그룹은 그대로 통과 (SYNTHETIC, BLEND)
   const GROUP_NORMALIZATION = {
     NATURAL: 'NATURAL_SINGLE',

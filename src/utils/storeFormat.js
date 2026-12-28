@@ -1,17 +1,3 @@
-export function formatDateTime(iso) {
-  if (!iso) return '-'
-  const date = new Date(iso)
-  const pad = (value) => String(value).padStart(2, '0')
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}`
-}
-
-export function formatDate(iso) {
-  if (!iso) return '-'
-  const date = new Date(iso)
-  const pad = (value) => String(value).padStart(2, '0')
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
-}
-
 export function buildHeadline(items) {
   if (!Array.isArray(items) || items.length === 0) return '-'
   return items.length > 1
@@ -37,4 +23,3 @@ export function storeInboundStatusClass(status) {
     RECEIVED: 'bg-[#EBF5F5] text-black',
   }[status] ?? 'bg-gray-100 text-gray-600'
 }
-

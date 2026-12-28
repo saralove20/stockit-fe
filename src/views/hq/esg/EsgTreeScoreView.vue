@@ -15,7 +15,7 @@ import { useAuthStore } from '@/stores/common/auth.js'
 import { useEsgStore } from '@/stores/hq/esg.js'
 import { scoreEventsApi } from '@/api/hq/esg.js'
 import { extractErrorMessage } from '@/api/axios.js'
-import { MATERIAL_FACTORS } from '@/utils/esgMaterialFactors.js'
+import { MATERIAL_FACTORS } from '@/constants/esgMaterials.js'
 const router = useRouter()
 const auth = useAuthStore()
 const topMenus = computed(() => roleMenus.hq ?? [])

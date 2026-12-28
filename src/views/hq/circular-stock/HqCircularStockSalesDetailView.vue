@@ -11,7 +11,7 @@ import {
   circularSaleOutboundStatusBadgeClass,
   circularSaleOutboundStatusLabel,
 } from '@/stores/hq/circular-stock/circularStockCommon.js'
-import { MATERIAL_FACTORS } from '@/utils/esgMaterialFactors.js'
+import { MATERIAL_FACTORS } from '@/constants/esgMaterials.js'
 import { useEsgStore } from '@/stores/hq/esg.js'
 
 const route = useRoute()

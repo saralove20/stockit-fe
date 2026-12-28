@@ -10,7 +10,7 @@ import {
   getWarehouseOutboundDetail,
 } from '@/api/warehouse/outbound.js'
 import { extractErrorMessage } from '@/api/axios.js'
-import { formatDateTime } from '@/features/store/common/ui.js'
+import { formatDateTime } from '@/utils/date.js'
 
 const route = useRoute()
 const router = useRouter()
