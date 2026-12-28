@@ -1,15 +1,10 @@
 <script setup>
 import { computed, onMounted, ref, watch } from 'vue'
-import { useRouter } from 'vue-router'
 import AppLayout from '@/components/common/AppLayout.vue'
 import { roleMenus } from '@/config/roleMenus.js'
-import { useAuthStore } from '@/stores/common/auth.js'
 import { extractErrorMessage } from '@/api/axios.js'
 import { getInfrastructures } from '@/api/hq/infrastructure.js'
 import { getPendingStoreOrderBatchTargets, runStoreOrderBatchApprove } from '@/api/hq/storeOrderBatch.js'
-
-const router = useRouter()
-const auth = useAuthStore()
 
 const hqMenus = roleMenus.hq
 const activeTopMenu = computed(() => '매장 발주 승인 처리')
@@ -74,11 +69,6 @@ function markStoreCompleted(storeCode) {
 function showFeedback(message, type = 'info') {
   feedbackMessage.value = message
   feedbackType.value = type
-}
-
-function handleLogout() {
-  auth.logout()
-  router.push('/dev-login')
 }
 
 watch(selectedRegion, () => {
@@ -179,7 +169,6 @@ onMounted(async () => {
     :active-top-menu="activeTopMenu"
     :top-menus="hqMenus"
     :side-menus="[]"
-    @logout="handleLogout"
   >
     <div class="flex flex-col gap-6">
       <section class="border border-gray-300 bg-white p-4 shadow-sm">

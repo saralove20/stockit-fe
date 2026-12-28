@@ -3,19 +3,17 @@ import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import AppLayout from '@/components/common/AppLayout.vue'
 import { roleMenus } from '@/config/roleMenus.js'
-import { useAuthStore } from '@/stores/common/auth.js'
 import { usePurchaseOrderStore } from '@/stores/hq/purchase-order/purchaseOrder.js'
-import { PlusIcon, TruckIcon, ZapIcon } from '@/components/hq/purchase-order/icons.js'
+import { PlusIcon, SearchIcon, TruckIcon, ZapIcon } from '@/components/hq/purchase-order/icons.js'
 import PurchaseOrderCancelModal from '@/components/hq/purchase-order/PurchaseOrderCancelModal.vue'
 import PurchaseOrderDetailPanel from '@/components/hq/purchase-order/PurchaseOrderDetailPanel.vue'
 import PaginationNav from '@/components/common/PaginationNav.vue'
 import { useStatusFormat } from '@/composables/hq/purchase-order/useStatusFormat.js'
 
 const router = useRouter()
-const auth = useAuthStore()
 const poStore = usePurchaseOrderStore()
 
-const { statusClass, statusLabel, historyDotClass, historyTextClass, formatDate } = useStatusFormat()
+const { statusClass, statusLabel, formatDate } = useStatusFormat()
 
 // ─── 레이아웃 설정 ───────────────────────────────────────────────────────────
 const hqMenus = roleMenus.hq

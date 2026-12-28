@@ -4,7 +4,6 @@ import { useRoute, useRouter } from 'vue-router'
 import { ArrowLeft, ChevronRight, Package } from 'lucide-vue-next'
 import AppLayout from '@/components/common/AppLayout.vue'
 import { roleMenus } from '@/config/roleMenus.js'
-import { useAuthStore } from '@/stores/common/auth.js'
 import { getCategories } from '@/api/hq/category.js'
 import { vendorApi } from '@/api/hq/vendor.js'
 import {
@@ -21,9 +20,7 @@ import { extractErrorMessage } from '@/api/axios.js'
 
 const route = useRoute()
 const router = useRouter()
-const auth = useAuthStore()
 const hqMenus = roleMenus.hq
-
 
 const isEditMode = computed(() => Boolean(route.params.productCode))
 const productCode = computed(() => String(route.params.productCode ?? ''))

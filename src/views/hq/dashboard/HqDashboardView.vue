@@ -205,18 +205,11 @@ const fetchOperationData = async () => {
 
 // ───────── 상세 분석 (Analytics) 상태 ─────────
 const periodUnit = ref('연간')
-const periodOptions = ['월간', '연간']
 const PERIOD_MAP = { '월간': 'MONTH', '연간': 'YEAR' }
 
 const now = new Date()
 const selectedYear = ref(now.getFullYear())
 const selectedMonth = ref(now.getMonth() + 1)
-const yearOptions = computed(() => {
-  const out = []
-  for (let i = 0; i < 5; i++) out.push(now.getFullYear() - i)
-  return out
-})
-const monthOptions = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
 
 const statsData = ref(null)
 const statsLoading = ref(false)
@@ -346,10 +339,6 @@ watch(selectedYear, fetchMonthlyQuantities)
 
 const kpi = computed(() => statsData.value?.kpi ?? {})
 
-function formatKoreanMoney(won) {
-  if (won == null || isNaN(won)) return '₩0'
-  return `₩${Number(won).toLocaleString('ko-KR')}`
-}
 function formatTrendPct(pct) {
   if (pct == null || isNaN(pct)) return '—'
   const n = Number(pct)

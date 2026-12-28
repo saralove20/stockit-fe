@@ -3,6 +3,8 @@ import { useAuthStore } from '@/stores/common/auth.js'
 import { roleHomeMap } from '@/config/roleMenus.js'
 
 import DevLoginView from '@/views/user/DevLoginView.vue'
+// 정식 로그인 복구 여부를 정할 때까지 보존한다. (이슈 #4)
+// eslint-disable-next-line no-unused-vars
 import LoginView from '@/views/user/LoginView.vue'
 import SignupView from '@/views/user/SignupView.vue'
 import MyPageView from '@/views/user/MyPageView.vue'

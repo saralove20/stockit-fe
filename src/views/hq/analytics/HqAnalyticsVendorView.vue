@@ -12,12 +12,10 @@ import AppLayout from '@/components/common/AppLayout.vue'
 import BarChart from '@/components/common/charts/BarChart.vue'
 import DoughnutChart from '@/components/common/charts/DoughnutChart.vue'
 import { roleMenus } from '@/config/roleMenus.js'
-import { useAuthStore } from '@/stores/common/auth.js'
 import { useEsgStore } from '@/stores/hq/esg.js'
 import { vendorAnalyticsApi } from '@/api/hq/analytics.js'
 import { MATERIAL_COLORS, MATERIAL_COLOR_FALLBACK } from '@/constants/esgMaterials.js'
 
-const auth = useAuthStore()
 const esgStore = useEsgStore()
 const hqMenus = roleMenus.hq
 const sideMenus = roleMenus.hq.find((m) => m.label === '정산/통계')?.children ?? []
@@ -104,8 +102,6 @@ onMounted(() => {
 // ─── BE 응답 → FE 데이터 ──────────────────────────────────────────────
 const vendors = computed(() => statsData.value?.vendors ?? [])
 const circularMaterialsRaw = computed(() => statsData.value?.circularMaterials ?? [])
-
-const filteredVendors = computed(() => vendors.value)
 
 // ─── 금액 표기 — 풀 콤마 원 단위 (₩X,XXX,XXX) — 판매량 통계와 통일 ────
 function formatKoreanMoney(won) {

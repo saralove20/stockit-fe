@@ -3,9 +3,7 @@ import { computed, onMounted, ref, watch } from 'vue'
 import AppLayout from '@/components/common/AppLayout.vue'
 import PaginationNav from '@/components/common/PaginationNav.vue'
 import { roleMenus } from '@/config/roleMenus.js'
-import { useAuthStore } from '@/stores/common/auth.js'
 import { useCircularStockBuyerStore } from '@/stores/hq/circular-stock/circularStockBuyers.js'
-const auth = useAuthStore()
 const buyerStore = useCircularStockBuyerStore()
 
 const hqMenus = roleMenus.hq

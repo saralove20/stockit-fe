@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "lint": "eslint .",
     "format": "prettier --write --experimental-cli src/"
   },
   "dependencies": {
@@ -19,14 +20,18 @@
     "vue-router": "^5.0.4"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@tailwindcss/vite": "^4.2.2",
     "@vitejs/plugin-vue": "^6.0.5",
+    "eslint": "^10.17.0",
+    "eslint-plugin-vue": "^10.14.0",
+    "globals": "^17.15.1",
     "prettier": "3.8.1",
     "tailwindcss": "^4.2.2",
     "vite": "^8.4.6",
     "vite-plugin-vue-devtools": "^8.2.1"
   },
   "engines": {
-    "node": "^20.19.0 || >=22.12.0"
+    "node": "^20.19.0 || ^22.13.0 || >=24.0.0"
   }
 }

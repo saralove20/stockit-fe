@@ -3,12 +3,10 @@ import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import AppLayout from '@/components/common/AppLayout.vue'
 import { roleMenus } from '@/config/roleMenus.js'
-import { useAuthStore } from '@/stores/common/auth.js'
 import { deleteProductSku, getProductDetail, getProductSkus, updateProductSku } from '@/api/hq/productMaster.js'
 
 const route = useRoute()
 const router = useRouter()
-const auth = useAuthStore()
 
 const hqMenus = roleMenus.hq
 const productMenus = roleMenus.hq.find((menu) => menu.label === '상품 관리')?.children ?? []

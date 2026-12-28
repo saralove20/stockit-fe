@@ -15,10 +15,8 @@ import {
 } from 'lucide-vue-next'
 import AppLayout from '@/components/common/AppLayout.vue'
 import { roleMenus } from '@/config/roleMenus.js'
-import { useAuthStore } from '@/stores/common/auth.js'
 import { accountApi } from '@/api/hq/account.js'
 import { extractErrorMessage } from '@/api/axios.js'
-const auth = useAuthStore()
 const router = useRouter()
 const hqMenus = roleMenus.hq
 
@@ -228,6 +226,8 @@ function closeDetail() {
 }
 
 /** 탈퇴 처리 — BE 호출 후 목록 갱신 */
+// 공개 시연 중 불특정 다수의 오용을 막으려고 버튼을 비활성화해 둔 기능이다. 다시 열 때 사용하므로 지우지 않는다.
+// eslint-disable-next-line no-unused-vars
 async function confirmWithdraw() {
   if (!selected.value || withdrawing.value) return
   withdrawing.value = true

@@ -1,6 +1,5 @@
 <script setup>
 import { computed, onMounted, ref, watch } from 'vue'
-import { useRouter, useRoute } from 'vue-router'
 import { salesAnalyticsApi } from '@/api/hq/analytics.js'
 import { getInfrastructures } from '@/api/hq/infrastructure.js'
 import { getCategories } from '@/api/hq/category.js'
@@ -12,15 +11,9 @@ import {
   Search,
 } from 'lucide-vue-next'
 import AppLayout from '@/components/common/AppLayout.vue'
-import LineChart from '@/components/common/charts/LineChart.vue'
 import BarChart from '@/components/common/charts/BarChart.vue'
-import DoughnutChart from '@/components/common/charts/DoughnutChart.vue'
 import { roleMenus } from '@/config/roleMenus.js'
-import { useAuthStore } from '@/stores/common/auth.js'
 
-const router = useRouter()
-const route = useRoute()
-const auth = useAuthStore()
 const hqMenus = roleMenus.hq
 const sideMenus = roleMenus.hq.find((menu) => menu.label === '정산/통계')?.children ?? []
 
@@ -29,7 +22,6 @@ const activeSideMenu = ref('판매량 통계')
 
 
 // 하단 상세 테이블 펼침/접힘 (기본 열림)
-const overviewDetailExpanded = ref(true)
 const productDetailExpanded = ref(true)
 
 // ─── 공통 필터 바 ──────────────────────────────────────────────────────
@@ -195,7 +187,6 @@ onMounted(async () => {
 })
 
 // ─── KPI (모든 탭 공유) — BE 응답 기반 ────────────────────────────────
-const signed = (n) => (n > 0 ? `+${n}` : `${n}`)
 const trendStr = (pct) => {
   if (pct == null) return '—'
   const v = Number(pct)
@@ -203,156 +194,12 @@ const trendStr = (pct) => {
   return `${v > 0 ? '+' : ''}${v.toFixed(1)}%`
 }
 
-const kpiSummary = computed(() => {
-  const k = salesData.value?.kpi
-  const empty = (label, unit, icon, color, iconBg, iconCls) => ({
-    label, value: '—', unit, trend: '—', icon, color, iconBg, iconCls,
-  })
-  if (!k) {
-    return [
-      empty('총 매출', '원', TrendingUp, 'text-emerald-700', 'bg-emerald-50', 'text-emerald-600'),
-    ]
-  }
-  return [
-    {
-      label: '총 매출',
-      value: '₩' + Number(k.totalRevenue ?? 0).toLocaleString('ko-KR'),
-      unit: '',
-      trend: trendStr(k.totalRevenueTrendPct),
-      icon: TrendingUp, color: 'text-emerald-700', iconBg: 'bg-emerald-50', iconCls: 'text-emerald-600',
-    },
-  ]
-})
-
-// ─── 개요 탭: 일자별 추이 — BE trend 기반 ─────────────────────────────
-const overviewTrendData = computed(() => {
-  const cur = salesData.value?.trend?.current ?? []
-  const prev = salesData.value?.trend?.previous ?? []
-  return {
-    labels: cur.map((p) => p.label),
-    datasets: [
-      {
-        label: '매출',
-        data: cur.map((p) => Number(p.revenue ?? 0)),
-        borderColor: '#059669',
-        backgroundColor: 'rgba(16, 185, 129, 0.12)',
-        borderWidth: 2,
-        pointRadius: 3,
-        tension: 0.35,
-        fill: true,
-      },
-      {
-        label: '전기 동기',
-        data: prev.map((p) => Number(p.revenue ?? 0)),
-        borderColor: '#94a3b8',
-        backgroundColor: 'rgba(148, 163, 184, 0.05)',
-        borderWidth: 2,
-        borderDash: [5, 5],
-        pointRadius: 2,
-        tension: 0.35,
-        fill: false,
-      },
-    ],
-  }
-})
-
-const lineChartOptions = {
-  responsive: true,
-  maintainAspectRatio: false,
-  plugins: {
-    legend: { display: true, labels: { font: { size: 11 }, usePointStyle: true } },
-    tooltip: {
-      backgroundColor: 'rgba(17, 24, 39, 0.95)',
-      titleColor: '#6ee7b7',
-      bodyColor: '#fff',
-      padding: 10,
-      cornerRadius: 6,
-      callbacks: { label: (ctx) => `${ctx.dataset.label}: ${formatKoreanMoney(ctx.parsed.y)}` },
-    },
-  },
-  scales: {
-    x: { grid: { display: false }, ticks: { font: { size: 10 } } },
-    y: { grid: { color: '#f3f4f6' }, ticks: { font: { size: 10 }, callback: (v) => formatKoreanMoney(v) } },
-  },
-  interaction: { mode: 'index', intersect: false },
-}
-
-const doughnutOptions = {
-  responsive: true,
-  maintainAspectRatio: false,
-  plugins: {
-    legend: { display: false },
-    tooltip: {
-      callbacks: { label: (ctx) => `${ctx.label}: ${ctx.parsed}%` },
-    },
-  },
-  cutout: '60%',
-}
-
-// ─── 품목별 탭: BE subCategoryStats → 기존 형태로 매핑 ────────────────
-//   sales 단위: BE 의 salesAmount 그대로 (원). 차트만 M 단위로 변환.
-const products = computed(() => {
-  const stats = salesData.value?.subCategoryStats ?? []
-  return stats.map((s) => ({
-    category: s.mainCategory,
-    name: s.subCategory,
-    units: s.quantity ?? 0,
-    sales: Number(s.salesAmount ?? 0),
-  }))
-})
-
 const PRODUCT_CATEGORY_COLORS = {
   '상의': '#0ea5e9',
   '바지': '#f59e0b',
   '치마': '#a855f7',
   '아우터': '#059669',
 }
-
-const productStats = computed(() => {
-  const list = products.value
-  const filtered = categoryFilter.value === '전체'
-    ? list
-    : list.filter((p) => p.category === categoryFilter.value)
-  const sorted = [...filtered].sort((a, b) => b.sales - a.sales)
-  const total = sorted.reduce((s, x) => s + x.sales, 0) || 1
-  return sorted.map((item) => ({
-    ...item,
-    sharePct: parseFloat(((item.sales / total) * 100).toFixed(1)),
-  }))
-})
-
-// BE 응답 (categorySummary) 그대로 매핑 — FE 재계산 없음
-const categorySummary = computed(() => {
-  const summary = salesData.value?.categorySummary ?? []
-  return summary.map((s) => ({
-    category: s.mainCategory,
-    productCount: s.productCount ?? 0,
-    sales: Number(s.salesAmount ?? 0),
-    units: s.quantity ?? 0,
-    sharePct: Number(s.sharePct ?? 0),
-    color: PRODUCT_CATEGORY_COLORS[s.mainCategory] ?? '#6b7280',
-  }))
-})
-
-const categoryDoughnutData = computed(() => ({
-  labels: categorySummary.value.map((c) => c.category),
-  datasets: [{
-    data: categorySummary.value.map((c) => c.sharePct),
-    backgroundColor: categorySummary.value.map((c) => c.color),
-    borderWidth: 2,
-    borderColor: '#fff',
-  }],
-}))
-
-const productBarData = computed(() => ({
-  labels: productStats.value.slice(0, 10).map((p) => p.name),
-  datasets: [{
-    label: '매출',
-    data: productStats.value.slice(0, 10).map((p) => Number(p.sales ?? 0)),
-    backgroundColor: productStats.value.slice(0, 10).map((p) => PRODUCT_CATEGORY_COLORS[p.category]),
-    borderRadius: 4,
-  }],
-}))
 
 // ─── 상품별 탭: BE productDetailsBySubCategory → 기존 형태로 매핑 ───
 //   sales 단위: BE 의 salesAmount 그대로 (원). 차트만 M 단위로 변환.
@@ -473,48 +320,6 @@ const productDetailBarOptions = {
           return lines
         },
       },
-    },
-  },
-  scales: {
-    x: { grid: { color: '#f3f4f6' }, ticks: { font: { size: 10 }, callback: (v) => formatKoreanMoney(v) } },
-    y: { grid: { display: false }, ticks: { font: { size: 10 } } },
-  },
-}
-
-// 상품별 KPI — sales 는 raw 원 단위
-const productDetailKpi = computed(() => {
-  const list = filteredProductDetails.value
-  const totalCount = list.length
-  const totalSales = list.reduce((s, p) => s + p.sales, 0)
-  const totalUnits = list.reduce((s, p) => s + p.units, 0)
-  const top = [...list].sort((a, b) => b.sales - a.sales)[0]
-  return { totalCount, totalSales, totalUnits, topProduct: top }
-})
-
-// 카테고리별로 그룹핑된 품목 (테이블용)
-const productsByCategory = computed(() => {
-  const cats = rootCategories.value.length > 0
-    ? rootCategories.value.map((c) => c.name)
-    : ['상의', '바지', '치마', '아우터']  // fallback
-  return cats
-    .filter((cat) => categoryFilter.value === '전체' || cat === categoryFilter.value)
-    .map((cat) => {
-      const items = products.value
-        .filter((p) => p.category === cat)
-        .sort((a, b) => b.sales - a.sales)
-      const subtotal = items.reduce((s, x) => s + x.sales, 0)
-      return { category: cat, color: PRODUCT_CATEGORY_COLORS[cat], items, subtotal }
-    })
-})
-
-const barOptions = {
-  responsive: true,
-  maintainAspectRatio: false,
-  indexAxis: 'y',
-  plugins: {
-    legend: { display: false },
-    tooltip: {
-      callbacks: { label: (ctx) => formatKoreanMoney(ctx.parsed.x) },
     },
   },
   scales: {

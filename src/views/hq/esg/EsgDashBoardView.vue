@@ -15,13 +15,11 @@ import AppLayout from '@/components/common/AppLayout.vue'
 import BarChart from '@/components/common/charts/BarChart.vue'
 import LineChart from '@/components/common/charts/LineChart.vue'
 import { roleMenus } from '@/config/roleMenus.js'
-import { useAuthStore } from '@/stores/common/auth.js'
 import { useEsgStore } from '@/stores/hq/esg.js'
 import { carbonPriceApi, circularRevenueApi } from '@/api/hq/esg.js'
 import { extractErrorMessage } from '@/api/axios.js'
 import { MATERIAL_FACTORS, MATERIAL_COLORS, MATERIAL_COLOR_FALLBACK } from '@/constants/esgMaterials.js'
 const router = useRouter()
-const auth = useAuthStore()
 const hqMenus = roleMenus.hq
 
 const activeTopMenu = computed(() => 'ESG 탄소 성과 관리')
@@ -37,8 +35,6 @@ const {
   carbonReductionByMaterialKg,
   carbonReductionMonthly,
   kocPrice,
-  kocPriceUpdatedAt,
-  kocPriceLoading,
 } = storeToRefs(esgStore)
 
 // ─────────── 순환 활동 탄소 감축 현황 (소재 전체, 사용량 많은 순) ───────────
@@ -110,20 +106,6 @@ async function loadCarbonPrice() {
   }
 }
 
-// 등락 표시
-const carbonFltRtNum = computed(() => parseFloat(carbonLatest.value?.fltRt ?? '0') || 0)
-const carbonIsUp = computed(() => carbonFltRtNum.value > 0)
-const carbonIsDown = computed(() => carbonFltRtNum.value < 0)
-
-const carbonHigh7d = computed(() => {
-  if (!carbonTrend.value.length) return 0
-  return Math.max(...carbonTrend.value.map(d => d.pricePerTon))
-})
-const carbonLow7d = computed(() => {
-  if (!carbonTrend.value.length) return 0
-  return Math.min(...carbonTrend.value.map(d => d.pricePerTon))
-})
-
 // 월별 라인 차트 데이터 — 12개월 월말 종가 (라벨 "YY/MM" 형식, 예: 26/01)
 const carbonChartData = computed(() => ({
   labels: carbonTrend.value.map(d => {
@@ -174,13 +156,6 @@ const carbonChartOptions = {
   },
 }
 
-const formatPct = (s) => {
-  if (s === null || s === undefined || s === '') return '0%'
-  const n = parseFloat(s)
-  if (Number.isNaN(n)) return s
-  const sign = n > 0 ? '+' : ''
-  return `${sign}${n.toFixed(2)}%`
-}
 const formatBasDtShort = (yyyymmdd) => {
   if (!yyyymmdd || yyyymmdd.length !== 8) return ''
   return `${yyyymmdd.slice(4,6)}.${yyyymmdd.slice(6,8)}`
@@ -196,25 +171,6 @@ onMounted(() => {
 })
 
 // (정부 할당량 / 분기 배출 등 emissionQuota 관련 코드 제거됨 — UI 에서도 모두 사용 안 함)
-
-// 월별 환산 가치 추이 BarChart (1~4월 실적만 표시, 5~12월은 라벨만)
-const kauUpdatedLabel = computed(() => {
-  if (!kocPriceUpdatedAt.value) return '시세 미조회'
-  const d = new Date(kocPriceUpdatedAt.value)
-  const diffMin = Math.floor((Date.now() - d.getTime()) / 60000)
-  if (diffMin < 1) return '방금 전 갱신'
-  if (diffMin < 60) return `${diffMin}분 전 갱신`
-  const diffHr = Math.floor(diffMin / 60)
-  if (diffHr < 24) return `${diffHr}시간 전 갱신`
-  return (
-    new Intl.DateTimeFormat('ko-KR', {
-      month: '2-digit',
-      day: '2-digit',
-      hour: '2-digit',
-      minute: '2-digit',
-    }).format(d) + ' 갱신'
-  )
-})
 
 // 별도 esgStore.fetchKocPrice() 호출은 제거 — loadCarbonPrice 가 BE 호출 후
 // esgStore.setKocPrice 로 동기화하므로 중복 API 호출을 피함

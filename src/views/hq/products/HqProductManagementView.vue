@@ -3,7 +3,6 @@ import { computed, h, onMounted, ref, watch } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import AppLayout from '@/components/common/AppLayout.vue'
 import { roleMenus } from '@/config/roleMenus.js'
-import { useAuthStore } from '@/stores/common/auth.js'
 import { deleteCategory, getCategories, getCategory, updateCategory } from '@/api/hq/category.js'
 import { vendorApi } from '@/api/hq/vendor.js'
 import {
@@ -11,9 +10,7 @@ import {
 } from '@/api/hq/productMaster.js'
 const route = useRoute()
 const router = useRouter()
-const auth = useAuthStore()
 const hqMenus = roleMenus.hq
-
 
 const tabLabelMap = { categories: '카테고리 관리', products: '제품 마스터' }
 const activeTopMenu = computed(() => '상품 관리')
@@ -248,12 +245,12 @@ const PlusCircleIcon = IconBase([
   { tag: 'path', attrs: { d: 'M12 8v8' } },
   { tag: 'path', attrs: { d: 'M8 12h8' } },
 ])
+const XIcon = IconBase([
+  { tag: 'path', attrs: { d: 'M18 6 6 18' } },
+  { tag: 'path', attrs: { d: 'm6 6 12 12' } },
+])
 const ChevronDownIcon = IconBase([{ tag: 'path', attrs: { d: 'm6 9 6 6 6-6' } }])
 const ChevronRightIcon = IconBase([{ tag: 'path', attrs: { d: 'm9 18 6-6-6-6' } }])
-const iconMap = {
-  tags: TagsIcon,
-  package: PackageIcon,
-}
 
 const productStatusMap = {
   ACTIVE: '활성',

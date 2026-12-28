@@ -151,6 +151,8 @@ const showPw = reactive({ current: false, next: false, confirm: false })
 const pwError = ref('')
 const updatingPw = ref(false)
 
+// 공개 시연 중 불특정 다수의 오용을 막으려고 버튼을 비활성화해 둔 기능이다. 다시 열 때 사용하므로 지우지 않는다.
+// eslint-disable-next-line no-unused-vars
 function openPasswordModal() {
   pwForm.current = ''
   pwForm.next = ''
