@@ -3,7 +3,7 @@ import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import AppLayout from '@/components/common/AppLayout.vue'
 import { roleMenus } from '@/config/roleMenus.js'
-import { useAuthStore } from '@/stores/auth.js'
+import { useAuthStore } from '@/stores/common/auth.js'
 import { deleteProductSku, getProductDetail, getProductSkus, updateProductSku } from '@/api/hq/productMaster.js'
 
 const route = useRoute()

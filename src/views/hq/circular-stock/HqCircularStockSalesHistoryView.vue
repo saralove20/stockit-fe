@@ -4,11 +4,11 @@ import { useRouter } from 'vue-router'
 import { Search } from 'lucide-vue-next'
 import AppLayout from '@/components/common/AppLayout.vue'
 import { roleMenus } from '@/config/roleMenus.js'
-import { useCircularStockSaleStore } from '@/stores/hq/circularStock/circularStockSale.js'
+import { useCircularStockSaleStore } from '@/stores/hq/circular-stock/circularStockSale.js'
 import {
   circularSaleOutboundStatusBadgeClass,
   circularSaleOutboundStatusLabel,
-} from '@/stores/hq/circularStock/circularStockCommon.js'
+} from '@/stores/hq/circular-stock/circularStockCommon.js'
 
 const router = useRouter()
 const circularStockStore = useCircularStockSaleStore()

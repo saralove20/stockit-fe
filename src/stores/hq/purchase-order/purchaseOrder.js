@@ -2,14 +2,14 @@ import { defineStore } from 'pinia'
 import { ref, computed, watch } from 'vue'
 import { purchaseOrderApi } from '@/api/hq/purchaseOrder.js'
 import { getInfrastructures } from '@/api/hq/infrastructure.js'
-import { useAuthStore } from '@/stores/auth.js'
+import { useAuthStore } from '@/stores/common/auth.js'
 import {
   VENDOR_PROCESSING_STATUSES,
   toBeCreateReq,
   toBeUpdateReq,
   toFeCatalogRow,
   toFeOrder,
-} from '@/stores/purchaseOrder/mappers.js'
+} from '@/stores/hq/purchase-order/mappers.js'
 
 export { VENDOR_PROCESSING_STATUSES }
 

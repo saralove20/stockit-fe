@@ -4,7 +4,7 @@ import { storeToRefs } from 'pinia'
 import { Bell, Filter, RefreshCw } from 'lucide-vue-next'
 import AppLayout from '@/components/common/AppLayout.vue'
 import { roleMenus } from '@/config/roleMenus.js'
-import { useNotificationStore } from '@/stores/notification.js'
+import { useNotificationStore } from '@/stores/common/notification.js'
 import { notificationApi } from '@/api/notification.js'
 
 const topMenus = roleMenus.hq

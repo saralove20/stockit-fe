@@ -6,7 +6,7 @@ import {
   enrichInventoryItem,
   loadJson,
   saveJson,
-} from '@/stores/hq/circularStock/circularStockCommon.js'
+} from '@/stores/hq/circular-stock/circularStockCommon.js'
 
 // 순환재고 조회 전용 상태를 관리하는 Store다.
 export const useCircularStockInventoryStore = defineStore('circularStockInventory', () => {

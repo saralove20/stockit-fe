@@ -1,5 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import { useAuthStore } from '@/stores/auth.js'
+import { useAuthStore } from '@/stores/common/auth.js'
 import { roleHomeMap } from '@/config/roleMenus.js'
 
 import DevLoginView from '@/views/user/DevLoginView.vue'

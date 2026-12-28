@@ -9,7 +9,7 @@
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
 import { purchaseOrderApi } from '@/api/hq/purchaseOrder.js'
-import { toBeBatchCreateReq } from '@/stores/purchaseOrder/mappers.js'
+import { toBeBatchCreateReq } from '@/stores/hq/purchase-order/mappers.js'
 
 export const usePurchaseOrderCartStore = defineStore('purchaseOrderCart', () => {
   // 카트 라인 — { productId, productCode, productName, vendorId, vendorName,

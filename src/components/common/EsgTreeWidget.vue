@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { storeToRefs } from 'pinia'
-import { useEsgStore } from '@/stores/esg.js'
+import { useEsgStore } from '@/stores/hq/esg.js'
 
 defineProps({
   expanded: { type: Boolean, default: false },

@@ -11,7 +11,7 @@ import PaginationNav from '@/components/common/PaginationNav.vue'
 import SkuFacetChips from '@/components/store/SkuFacetChips.vue'
 import { roleMenus } from '@/config/roleMenus.js'
 import { STORE_CATEGORY_MAP, STORE_MAIN_CATEGORY_ORDER } from '@/constants/storeCategoryMap.js'
-import { useAuthStore } from '@/stores/auth.js'
+import { useAuthStore } from '@/stores/common/auth.js'
 import { createStoreOrder, getStoreOrderDetail, updateStoreOrder } from '@/api/store/orders.js'
 import { getStoreInventorySkuFacets, getStoreInventorySkus } from '@/api/store/inventory.js'
 

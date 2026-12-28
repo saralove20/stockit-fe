@@ -1,11 +1,11 @@
 ﻿import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
-import { useCircularStockInventoryStore } from '@/stores/hq/circularStock/circularStockInventory.js'
-import { roundTo, parseWeightLabel } from '@/stores/hq/circularStock/circularStockCommon.js'
+import { useCircularStockInventoryStore } from '@/stores/hq/circular-stock/circularStockInventory.js'
+import { roundTo, parseWeightLabel } from '@/stores/hq/circular-stock/circularStockCommon.js'
 import { circularBuyerApi } from '@/api/hq/circularBuyer.js'
 import { extractErrorMessage } from '@/api/axios.js'
 import { createCircularSale as createCircularSaleApi, getCircularSaleDetail as getCircularSaleDetailApi, getCircularSales as getCircularSalesApi } from '@/api/hq/circularSale.js'
-import { useCircularStockBuyerStore } from '@/stores/hq/circularStock/circularStockBuyers.js'
+import { useCircularStockBuyerStore } from '@/stores/hq/circular-stock/circularStockBuyers.js'
 
 const NATURAL_SINGLE_MATERIALS = ['면', '울', '캐시미어', '실크', '리넨']
 const SYNTHETIC_MATERIALS = ['폴리에스터', '아크릴', '나일론', '스판덱스']

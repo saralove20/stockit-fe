@@ -1,5 +1,5 @@
 // 본사 발주 store BE ↔ FE 변환 레이어.
-// store 본체(`stores/purchaseOrder.js`) 의 state/getter/action 흐름과 분리해서
+// store 본체(`stores/hq/purchase-order/purchaseOrder.js`) 의 state/getter/action 흐름과 분리해서
 // BE 컨트랙트(PurchaseOrder DetailRes/ListRes/SkuRowRes/FacetsRes) 매핑 규칙을 한 곳에 모은다.
 //
 // 매핑:

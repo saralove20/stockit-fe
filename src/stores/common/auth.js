@@ -3,8 +3,8 @@ import { ref, computed } from 'vue'
 import { roleHomeMap } from '@/config/roleMenus.js'
 import { authApi } from '@/api/user/auth.js'
 import { extractErrorMessage } from '@/api/axios.js'
-import { useNotificationStore } from '@/stores/notification.js'
-import { useCircularStockSaleStore } from '@/stores/hq/circularStock/circularStockSale.js'
+import { useNotificationStore } from '@/stores/common/notification.js'
+import { useCircularStockSaleStore } from '@/stores/hq/circular-stock/circularStockSale.js'
 
 // HttpOnly Cookie 방식이라 토큰은 JS에서 접근 불가.
 // localStorage 에는 사용자 정보(UI 표시용)만 저장.

@@ -1,8 +1,8 @@
 ﻿<script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { useAuthStore } from '@/stores/auth.js'
-import { useNotificationStore } from '@/stores/notification.js'
+import { useAuthStore } from '@/stores/common/auth.js'
+import { useNotificationStore } from '@/stores/common/notification.js'
 import { useLogout } from '@/composables/useLogout.js'
 import EsgTreeWidget from '@/components/common/EsgTreeWidget.vue'
 import {
