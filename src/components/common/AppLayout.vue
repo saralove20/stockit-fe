@@ -4,7 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/common/auth.js'
 import { useNotificationStore } from '@/stores/common/notification.js'
 import { useLogout } from '@/composables/useLogout.js'
-import EsgTreeWidget from '@/components/common/EsgTreeWidget.vue'
+import EsgTreeWidget from '@/components/hq/esg/EsgTreeWidget.vue'
 import {
   Bell,
   UserCircle2,

@@ -246,7 +246,7 @@ async function fetchAnalyticsData() {
       from, to,
     })
   } catch (e) {
-    console.error('[OperationStatusView] analytics fetch failed', e)
+    console.error('[HqDashboardView] analytics fetch failed', e)
     statsError.value = '분석 데이터를 불러오지 못했습니다.'
     statsData.value = null
   } finally {
@@ -333,7 +333,7 @@ async function fetchVendorStats() {
       from, to,
     })
   } catch (e) {
-    console.error('[OperationStatusView] vendor analytics fetch failed', e)
+    console.error('[HqDashboardView] vendor analytics fetch failed', e)
     vendorStats.value = null
   }
 }

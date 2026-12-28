@@ -18,18 +18,18 @@ import StoreInboundDetailView from '@/views/store/inbound/StoreInboundDetailView
 import StoreInventoryView from '@/views/store/inventory/StoreInventoryView.vue'
 
 import WarehouseDashboardView from '@/views/warehouse/dashboard/WarehouseDashboardView.vue'
-import WarehouseInventoryView from '@/views/warehouse/WarehouseInventoryView.vue'
+import WarehouseInventoryView from '@/views/warehouse/inventory/WarehouseInventoryView.vue'
 import WarehouseInboundView from '@/views/warehouse/inbound/WarehouseInboundView.vue'
 import WarehouseOutboundView from '@/views/warehouse/outbound/WarehouseOutboundView.vue'
 import WarehouseOutboundDetailView from '@/views/warehouse/outbound/WarehouseOutboundDetailView.vue'
 
-import OperationStatusView from '@/views/hq/dashboard/OperationStatusView.vue'
+import HqDashboardView from '@/views/hq/dashboard/HqDashboardView.vue'
 
 import HqCompanyWideInventoryView from '@/views/hq/inventory/HqCompanyWideInventoryView.vue'
-import HqWarehouseInventoryComparisonView from '@/views/hq/inventory/HqWarehouseInventoryComparisonView.vue'
-import HqWarehouseSkuTransferDetailView from '@/views/hq/inventory/HqWarehouseSkuTransferDetailView.vue'
-import HqWarehouseTransferHistoryView from '@/views/hq/inventory/HqWarehouseTransferHistoryView.vue'
-import HqWarehouseTransferHistoryDetailView from '@/views/hq/inventory/HqWarehouseTransferHistoryDetailView.vue'
+import HqWarehouseInventoryComparisonView from '@/views/hq/warehouse-transfer/HqWarehouseInventoryComparisonView.vue'
+import HqWarehouseSkuTransferDetailView from '@/views/hq/warehouse-transfer/HqWarehouseSkuTransferDetailView.vue'
+import HqWarehouseTransferHistoryView from '@/views/hq/warehouse-transfer/HqWarehouseTransferHistoryView.vue'
+import HqWarehouseTransferHistoryDetailView from '@/views/hq/warehouse-transfer/HqWarehouseTransferHistoryDetailView.vue'
 import HqProductManagementView from '@/views/hq/products/HqProductManagementView.vue'
 import HqInfrastructureManagementView from '@/views/hq/infrastructure/HqInfrastructureManagementView.vue'
 import HqStoreOrderBatchApproveView from '@/views/hq/store-order-batch/HqStoreOrderBatchApproveView.vue'
@@ -69,7 +69,7 @@ const router = createRouter({
     { path: '/signup', name: 'signup', component: SignupView, meta: { requiresAuth: false } },
     // 마이페이지 — 모든 권한 공통 (HQ/STORE/WAREHOUSE 동일 라우트, 페이지 내부에서 권한별 분기 표시)
     { path: '/mypage', name: 'mypage', component: MyPageView, meta: { requiresAuth: true } },
-    { path: '/hq/dashboard', name: 'hq-dashboard', component: OperationStatusView, meta: { requiresAuth: true, role: 'hq' } },
+    { path: '/hq/dashboard', name: 'hq-dashboard', component: HqDashboardView, meta: { requiresAuth: true, role: 'hq' } },
 
     { path: '/hq/inventory', redirect: { name: 'hq-inventory-company-wide' } },
     { path: '/hq/inventory/company-wide', name: 'hq-inventory-company-wide', component: HqCompanyWideInventoryView, meta: { requiresAuth: true, role: 'hq' } },

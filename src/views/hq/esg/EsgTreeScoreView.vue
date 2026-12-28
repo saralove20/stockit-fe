@@ -9,7 +9,7 @@ import {
 import AppLayout from '@/components/common/AppLayout.vue'
 import BarChart from '@/components/common/charts/BarChart.vue'
 import DoughnutChart from '@/components/common/charts/DoughnutChart.vue'
-import EsgTreeWidget from '@/components/common/EsgTreeWidget.vue'
+import EsgTreeWidget from '@/components/hq/esg/EsgTreeWidget.vue'
 import { roleMenus } from '@/config/roleMenus.js'
 import { useAuthStore } from '@/stores/common/auth.js'
 import { useEsgStore } from '@/stores/hq/esg.js'
