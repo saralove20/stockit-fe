@@ -178,10 +178,6 @@ function addItemToDraft(row) {
   )
 }
 
-function moveToWorkflow() {
-  router.push({ name: 'hq-circular-inventory-sales-register-workflow' })
-}
-
 function returnToWorkflowPage() {
   router.push({ name: 'hq-circular-inventory-sales-register-workflow' })
 }

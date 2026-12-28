@@ -176,7 +176,6 @@ const carbonCreditValueKpi = computed(() => {
   const carbonKg = Number(sale.value?.carbonScore ?? 0)
   return Math.round((carbonKg / 1000) * kocPrice.value)
 })
-const tradableCarbonCreditValueKpi = computed(() => carbonCreditValueKpi.value)
 const salesRevenueKpi = computed(() => Number(sale.value?.totalAmount ?? 0))
 const wasteLossRecoveredValueKpi = computed(() => Number(sale.value?.totalAmount ?? 0))
 
@@ -194,8 +193,6 @@ function findScoreBreakdownPoint(scoreTypes = []) {
   )
   return Number(found?.points)
 }
-
-const isScoreValidSale = computed(() => (Number(sale.value?.totalActualWeightKg) || 0) >= 10)
 
 const linkedBuyerPartnerType = computed(() => String(linkedBuyer.value?.partnerType || '').toLowerCase())
 

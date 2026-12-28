@@ -83,9 +83,6 @@ const storeName = computed(() => {
   return auth.user?.locationName ?? auth.user?.storeName ?? ''
 })
 
-const brandColor = '#004D3C'
-const brandColorLight = '#E6F2F0'
-
 const hasTopMenus = computed(() => Boolean(props.topMenus?.length))
 const topMenus = computed(() => props.topMenus ?? [])
 const currentNavigationLabel = computed(() => props.activeTopMenu || 'Navigation')
@@ -97,7 +94,6 @@ const sidebarRef = ref(null)
 const setOpenTopMenuExclusive = (label) => { saveOpenTopMenus(label ? [label] : []) }
 const SUBMENU_ENTER_MS = 360
 const SUBMENU_LEAVE_MS = 320
-const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 const skipSubmenuAnimation = ref(false)
 
 const getSidebarNavElement = () => sidebarRef.value?.querySelector('nav.overflow-y-auto') ?? null

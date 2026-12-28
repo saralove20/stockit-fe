@@ -11,13 +11,11 @@ import BarChart from '@/components/common/charts/BarChart.vue'
 import DoughnutChart from '@/components/common/charts/DoughnutChart.vue'
 import EsgTreeWidget from '@/components/hq/esg/EsgTreeWidget.vue'
 import { roleMenus } from '@/config/roleMenus.js'
-import { useAuthStore } from '@/stores/common/auth.js'
 import { useEsgStore } from '@/stores/hq/esg.js'
 import { scoreEventsApi } from '@/api/hq/esg.js'
 import { extractErrorMessage } from '@/api/axios.js'
 import { MATERIAL_FACTORS } from '@/constants/esgMaterials.js'
 const router = useRouter()
-const auth = useAuthStore()
 const topMenus = computed(() => roleMenus.hq ?? [])
 const sideMenus = computed(
   () => (roleMenus.hq ?? []).find((menu) => menu.label === 'ESG 탄소 성과 관리')?.children ?? [],

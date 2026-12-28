@@ -246,12 +246,6 @@ const IconBase = (paths) => ({
   },
 })
 
-const StoreIcon = IconBase([
-  { tag: 'path', attrs: { d: 'M4 10h16' } },
-  { tag: 'path', attrs: { d: 'M5 10V6l2-2h10l2 2v4' } },
-  { tag: 'path', attrs: { d: 'M6 10v10h12V10' } },
-  { tag: 'path', attrs: { d: 'M10 20v-5h4v5' } },
-])
 const WarehouseIcon = IconBase([
   { tag: 'path', attrs: { d: 'M3 10.5 12 4l9 6.5' } },
   { tag: 'path', attrs: { d: 'M5 9.5V20h14V9.5' } },

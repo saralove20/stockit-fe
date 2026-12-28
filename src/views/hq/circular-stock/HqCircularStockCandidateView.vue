@@ -4,11 +4,9 @@ import { Info } from 'lucide-vue-next'
 import AppLayout from '@/components/common/AppLayout.vue'
 import PaginationNav from '@/components/common/PaginationNav.vue'
 import { roleMenus } from '@/config/roleMenus.js'
-import { useAuthStore } from '@/stores/common/auth.js'
 import { convertCircularCandidates, getCircularCandidates, refreshCircularCandidates } from '@/api/hq/inventory.js'
 import { getInfrastructures } from '@/api/hq/infrastructure.js'
 
-const auth = useAuthStore()
 const hqMenus = roleMenus.hq
 const circularStockMenus = roleMenus.hq.find(menu => menu.label === '순환 재고 관리')?.children ?? []
 
@@ -193,15 +191,6 @@ const isAllCurrentPageSelected = computed(() =>
   selectableRowIdsOnPage.value.length > 0
   && selectableRowIdsOnPage.value.every(id => selectedRowIds.value.includes(id)),
 )
-
-const rangeStart = computed(() => {
-  if (totalElements.value === 0) return 0
-  return (currentPage.value - 1) * pageSize.value + 1
-})
-const rangeEnd = computed(() => {
-  if (totalElements.value === 0) return 0
-  return Math.min(rangeStart.value + paginatedSkus.value.length - 1, totalElements.value)
-})
 
 const selectedRowsSnapshot = ref([])
 const mergeSelectedRowsSnapshot = (rows) => {

@@ -49,7 +49,6 @@ const storeOrderBarWidth = (count) =>
 
 
 const safeInventorySkus = computed(() => (Array.isArray(inventorySkus.value) ? inventorySkus.value : []))
-const totalItems = computed(() => safeInventorySkus.value.length)
 const lowStockCount = computed(() => safeInventorySkus.value.filter((row) => Number(row.availableStock ?? 0) > 0 && Number(row.availableStock ?? 0) <= Number(row.safetyStock ?? 0)).length)
 const outOfStockCount = computed(() => safeInventorySkus.value.filter((row) => Number(row.availableStock ?? 0) <= 0).length)
 const riskItems = computed(() => safeInventorySkus.value.filter((row) => Number(row.availableStock ?? 0) <= Number(row.safetyStock ?? 0)))
@@ -73,22 +72,6 @@ const topRiskItems = computed(() =>
     .sort((a, b) => a.urgency - b.urgency || b.gap - a.gap)
     .slice(0, 6),
 )
-const riskRatio = computed(() => {
-  if (!totalItems.value) return 0
-  return Math.round((riskItems.value.length / totalItems.value) * 1000) / 10
-})
-
-const statusDistribution = computed(() => {
-  const normal = safeInventorySkus.value.filter((row) => Number(row.availableStock ?? 0) > Number(row.safetyStock ?? 0)).length
-  const low = lowStockCount.value
-  const out = outOfStockCount.value
-  const sum = Math.max(normal + low + out, 1)
-  return [
-    { label: '정상', count: normal, ratio: Math.round((normal / sum) * 100) },
-    { label: '부족', count: low, ratio: Math.round((low / sum) * 100) },
-    { label: '품절', count: out, ratio: Math.round((out / sum) * 100) },
-  ]
-})
 
 function statusClass(status) {
   if (status === '품절') return 'bg-red-50 text-red-700'

@@ -49,14 +49,11 @@ const selectedSize = ref(String(route.query.filterSize || ''))
 const skuRows = ref([])
 const loading = ref(false)
 const cartDrawerOpen = ref(false)
-const toastMessage = ref('')
-const toastShowHistoryAction = ref(false)
 const resultModalOpen = ref(false)
 const resultModalTitle = ref('')
 const resultModalMessage = ref('')
 const resultModalTone = ref('success')
 const resultModalShowHistoryAction = ref(false)
-let toastTimer = null
 
 const parentCategoryOptions = computed(() =>
   [...new Set(skuRows.value.map((sku) => sku.parentCategory).filter(Boolean))]
@@ -117,7 +114,6 @@ const handlePageSizeChange = (newSize) => {
   pageSize.value = newSize
   currentPage.value = 0
 }
-const ctaSkuCode = computed(() => cartStore.lines[0]?.skuCode || filteredSkuRows.value[0]?.skuCode || '')
 
 const loadImbalancedSkus = async () => {
   loading.value = true
@@ -159,13 +155,6 @@ const moveToSkuDetail = (sku) => {
   })
 }
 
-const moveToSkuDetailFromCta = () => {
-  const skuCode = ctaSkuCode.value
-  if (!skuCode) return
-  const target = filteredSkuRows.value.find((row) => row.skuCode === skuCode)
-  moveToSkuDetail(target || { skuCode })
-}
-
 const resetFilters = () => {
   searchTerm.value = ''
   selectedParentCategory.value = ''
@@ -194,16 +183,6 @@ const updateCartLineQty = (lineId, event) => {
     return
   }
   cartStore.updateLineQty(lineId, Math.trunc(nextQty))
-}
-
-const showToast = (message, showHistoryAction = false) => {
-  toastMessage.value = message
-  toastShowHistoryAction.value = showHistoryAction
-  if (toastTimer) clearTimeout(toastTimer)
-  toastTimer = setTimeout(() => {
-    toastMessage.value = ''
-    toastShowHistoryAction.value = false
-  }, 3000)
 }
 
 const openResultModal = ({ title, message, tone = 'success', showHistoryAction = false }) => {
@@ -476,21 +455,6 @@ const executeCartTransfers = async () => {
         @close="closeResultModal"
         @history="moveHistory"
       />
-
-      <div
-        v-if="toastMessage"
-        class="fixed bottom-20 right-5 z-50 border border-emerald-200 bg-emerald-50 px-4 py-2 text-xs font-black text-emerald-700 shadow-sm"
-      >
-        <p>{{ toastMessage }}</p>
-        <button
-          v-if="toastShowHistoryAction"
-          type="button"
-          class="mt-1 text-[11px] font-black text-emerald-800 underline"
-          @click="moveHistory"
-        >
-          이동내역 보기
-        </button>
-      </div>
     </div>
   </AppLayout>
 </template>

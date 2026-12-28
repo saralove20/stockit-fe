@@ -17,7 +17,6 @@ const { statusClass, statusLabel, inboundTypeClass, inboundTypeLabel, formatDate
   useWarehouseStatusFormat()
 
 // ─── 레이아웃 ────────────────────────────────────────────────────────────────
-const activeSideMenu = ref('입고 관리')
 const topMenus = roleMenus.warehouse
 
 // ─── 상태 탭 ────────────────────────────────────────────────────────────────

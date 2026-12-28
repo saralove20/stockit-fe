@@ -1,15 +1,10 @@
 <script setup>
 import { computed, onMounted, ref, watch } from 'vue'
-import { useRouter } from 'vue-router'
 import AppLayout from '@/components/common/AppLayout.vue'
 import { roleMenus } from '@/config/roleMenus.js'
-import { useAuthStore } from '@/stores/common/auth.js'
 import { extractErrorMessage } from '@/api/axios.js'
 import { getInfrastructures } from '@/api/hq/infrastructure.js'
 import { getPendingStoreOrderBatchTargets, runStoreOrderBatchApprove } from '@/api/hq/storeOrderBatch.js'
-
-const router = useRouter()
-const auth = useAuthStore()
 
 const hqMenus = roleMenus.hq
 const activeTopMenu = computed(() => '매장 발주 승인 처리')

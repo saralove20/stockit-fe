@@ -7,7 +7,6 @@ import {
 } from 'lucide-vue-next'
 import AppLayout from '@/components/common/AppLayout.vue'
 import { roleMenus } from '@/config/roleMenus.js'
-import { useAuthStore } from '@/stores/common/auth.js'
 import { carbonPriceApi } from '@/api/hq/esg.js'
 import { extractErrorMessage } from '@/api/axios.js'
 
@@ -20,7 +19,6 @@ import {
 import { Line as ChartJsLine } from 'vue-chartjs'
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Title, Tooltip, Legend, Filler)
 const router = useRouter()
-const auth = useAuthStore()
 
 // ─────────── AppLayout props ───────────
 const topMenus = computed(() => roleMenus.hq ?? [])

@@ -5,12 +5,10 @@ import { Repeat } from 'lucide-vue-next'
 import AppLayout from '@/components/common/AppLayout.vue'
 import ChartTooltip from '@/components/common/charts/ChartTooltip.vue'
 import { roleMenus } from '@/config/roleMenus.js'
-import { useAuthStore } from '@/stores/common/auth.js'
 import { turnoverAnalyticsApi } from '@/api/hq/analytics.js'
 import { getInfrastructures } from '@/api/hq/infrastructure.js'
 
 const router = useRouter()
-const auth = useAuthStore()
 const hqMenus = roleMenus.hq
 const sideMenus = roleMenus.hq.find((menu) => menu.label === '정산/통계')?.children ?? []
 
@@ -264,14 +262,6 @@ const deadStockList = computed(() => {
     })
 })
 
-const selectedDeadStock = computed(() => deadStockList.value.filter((d) => d.selected))
-const selectedTotalValue = computed(() =>
-  selectedDeadStock.value.reduce((s, d) => s + d.value, 0).toFixed(1),
-)
-const selectedTotalUnits = computed(() =>
-  selectedDeadStock.value.reduce((s, d) => s + d.units, 0),
-)
-
 const allSelected = computed({
   get: () => deadStockList.value.length > 0 && deadStockList.value.every((d) => d.selected),
   set: (v) => {
@@ -283,22 +273,6 @@ const allSelected = computed({
 function toggleDeadStock(item) {
   if (deadStockSelected.value.has(item.id)) deadStockSelected.value.delete(item.id)
   else deadStockSelected.value.add(item.id)
-}
-
-function transferToCirculation(items) {
-  const list = Array.isArray(items) ? items : [items]
-  if (!list.length) {
-    alert('전환할 품목을 선택해주세요.')
-    return
-  }
-  const totalValueMillion = list.reduce((s, d) => s + d.value, 0)
-  const totalUnits = list.reduce((s, d) => s + d.units, 0)
-  alert(
-    `🔄 ${list.length}개 품목을 순환재고로 전환합니다\n` +
-    `총 ${totalUnits}개 / ${formatMillionWon(totalValueMillion)}\n\n` +
-    `→ 순환재고 후보 목록으로 이동합니다.`,
-  )
-  router.push('/hq/circular-inventory/candidates')
 }
 
 // 팀 컨벤션 통일: 재고 페이지의 "정상/부족/품절" 3단계 라벨 사용
