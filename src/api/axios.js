@@ -18,6 +18,10 @@ const REFRESH_URL = '/api/user/refresh'
 const LOGIN_PATHS = ['/login', '/dev-login', '/signup']
 const USER_STORAGE_KEY = 'stockit_user'
 
+// 로그인 만료를 뜻하는 BE 오류 코드 (3001 만료, 3002 없음·무효, 3008 미인증).
+// 중복 이메일처럼 입력 오류도 401 로 올 수 있어, 상태 코드만으로는 만료 여부를 알 수 없다.
+const AUTH_EXPIRED_CODES = [3001, 3002, 3008]
+
 /**
  * 인증 만료 시 호출 — 클라이언트 측 잔여 사용자 정보를 정리하고 로그인 페이지로 이동.
  * authStore 직접 import 시 순환 의존이 생기므로 localStorage 만 정리한다.
@@ -52,16 +56,19 @@ function callRefresh() {
 }
 
 /**
- * 응답 인터셉터 — Refresh Token 자동 갱신.
+ * 응답 인터셉터 — 오류 메시지 변환 + Refresh Token 자동 갱신.
+ *
+ * 모든 실패 응답은 error.message 를 사용자 표시용 한글 메시지로 바꿔 전달한다.
+ * 화면에서는 err.message 를 그대로 표시하면 된다.
  *
  * 흐름:
  *   1) 정상 응답: 그대로 반환
- *   2) 401 + 재시도 안 한 요청 + /refresh 자체 호출이 아님
+ *   2) 401 + 로그인 만료 코드 + 재시도 안 한 요청 + /refresh 자체 호출이 아님
  *      → /api/user/refresh 호출 (Rtoken 쿠키로 새 Atoken 발급)
  *      → 성공 시 원본 요청 재시도
- *      → 실패 시 forceLogout (잔여 정보 정리 + /login 이동)
- *   3) 그 외(이미 재시도한 401, /refresh 자체 401, 다른 에러)
- *      → 401 이면 forceLogout, 나머지는 그대로 reject
+ *      → 실패 시 forceLogout (잔여 정보 정리 + 로그인 화면 이동) 후 원래 오류를 reject
+ *   3) /refresh 자체 401 → forceLogout
+ *   4) 그 외(입력 오류 401, 이미 재시도한 401, 다른 에러) → 그대로 reject
  *
  * 무한 루프 방지:
  *   - originalRequest._retry 플래그로 동일 요청 두 번째 401 차단
@@ -73,6 +80,8 @@ apiClient.interceptors.response.use(
     const originalRequest = error?.config
     const status = error?.response?.status
 
+    if (error) error.message = extractErrorMessage(error)
+
     // 401 이 아니거나 config 가 없으면 그대로 전파
     if (status !== 401 || !originalRequest) {
       return Promise.reject(error)
@@ -81,6 +90,11 @@ apiClient.interceptors.response.use(
     // /refresh 자체에서 401 이면 즉시 강제 로그아웃 (무한 루프 차단)
     if (originalRequest.url?.includes(REFRESH_URL)) {
       forceLogout()
+      return Promise.reject(error)
+    }
+
+    // 로그인 만료가 아닌 401(중복 이메일, 비밀번호 불일치 등)은 갱신해도 결과가 같다.
+    if (!AUTH_EXPIRED_CODES.includes(error.response.data?.code)) {
       return Promise.reject(error)
     }
 
@@ -96,13 +110,13 @@ apiClient.interceptors.response.use(
 
     try {
       await callRefresh()
-      // refresh 성공 → 새 Atoken 쿠키로 원본 요청 재시도
-      return apiClient(originalRequest)
-    } catch (refreshErr) {
+    } catch {
       // refresh 실패 → 강제 로그아웃
       forceLogout()
-      return Promise.reject(refreshErr)
+      return Promise.reject(error)
     }
+    // refresh 성공 → 새 Atoken 쿠키로 원본 요청 재시도
+    return apiClient(originalRequest)
   },
 )
 
@@ -126,24 +140,30 @@ export function unwrap(res) {
 }
 
 /**
- * Axios 에러에서 사용자 표시용 한글 메시지 추출.
+ * 에러에서 사용자 표시용 한글 메시지 추출.
  * 우선순위:
  *   1) BE BaseResponse 의 message (4xx 응답에 포함된 한글)
  *   2) HTTP 상태 코드별 기본 한글 메시지
  *   3) 네트워크 단절 / 타임아웃 메시지
  *   4) 폴백 일반 메시지
+ * HTTP 요청과 무관한 오류는 직접 던진 Error 의 메시지만 표시하고,
+ * TypeError 같은 코드 오류는 폴백으로 대신한다.
  *
  * @param {unknown} err - axios 또는 일반 Error
  * @param {string} [fallback] - 위 분류에 안 잡혔을 때 표시할 메시지
  * @returns {string}
  */
 export function extractErrorMessage(err, fallback = '요청 처리 중 오류가 발생했습니다.') {
-  // 1) BE BaseResponse 의 한글 메시지
-  const beMessage = err?.response?.data?.message
-  if (beMessage) return beMessage
+  if (!axios.isAxiosError(err)) {
+    return (err?.name === 'Error' && err.message) || fallback
+  }
+
+  // 1) BE BaseResponse 의 한글 메시지 (Spring 기본 오류 응답의 영문 메시지는 제외)
+  const body = err.response?.data
+  if (body?.success === false && body.message) return body.message
 
   // 2) HTTP 상태 코드별 기본 메시지
-  const status = err?.response?.status
+  const status = err.response?.status
   if (status) {
     if (status === 400) return '요청 형식이 올바르지 않습니다.'
     if (status === 401) return '인증이 필요합니다.'
@@ -155,8 +175,8 @@ export function extractErrorMessage(err, fallback = '요청 처리 중 오류가
   }
 
   // 3) 네트워크 단절 / 타임아웃 (response 없음)
-  if (err?.code === 'ECONNABORTED') return '응답 시간이 초과되었습니다. 네트워크 상태를 확인해주세요.'
-  if (err?.code === 'ERR_NETWORK' || !err?.response) return '서버에 연결할 수 없습니다. 네트워크 상태를 확인해주세요.'
+  if (err.code === 'ECONNABORTED') return '응답 시간이 초과되었습니다. 네트워크 상태를 확인해주세요.'
+  if (!err.response) return '서버에 연결할 수 없습니다. 네트워크 상태를 확인해주세요.'
 
   // 4) 폴백
   return fallback
