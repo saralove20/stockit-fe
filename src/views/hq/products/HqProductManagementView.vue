@@ -5,6 +5,7 @@ import AppLayout from '@/components/common/AppLayout.vue'
 import { roleMenus } from '@/config/roleMenus.js'
 import { deleteCategory, getCategories, getCategory, updateCategory } from '@/api/hq/category.js'
 import { vendorApi } from '@/api/hq/vendor.js'
+import { toDateInputValue } from '@/utils/date.js'
 import {
   getProducts,
 } from '@/api/hq/productMaster.js'
@@ -93,10 +94,7 @@ const levelLabelMap = {
 }
 
 function formatDate(dateValue) {
-  if (!dateValue) return '-'
-  const date = new Date(dateValue)
-  if (Number.isNaN(date.getTime())) return '-'
-  return date.toISOString().slice(0, 10).replace(/-/g, '.')
+  return toDateInputValue(dateValue).replace(/-/g, '.') || '-'
 }
 
 function mapCategoryNode(node, parent = null) {

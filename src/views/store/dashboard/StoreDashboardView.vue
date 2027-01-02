@@ -8,6 +8,7 @@ import { getStoreInventorySkus } from '@/api/store/inventory.js'
 import { getStoreOrders } from '@/api/store/orders.js'
 import { getSales } from '@/api/store/sales.js'
 import { getStoreInboundList } from '@/api/store/inbound.js'
+import { toDateInputValue } from '@/utils/date.js'
 
 const router = useRouter()
 const storeMenus = roleMenus.store
@@ -237,7 +238,7 @@ async function fetchStats() {
       if (status === 'PENDING_RECEIPT') pending++
       else if (status === 'RECEIVED') {
         const confirmedAt = row?.confirmedAt || row?.updatedAt || row?.receivedAt
-        if (confirmedAt && String(confirmedAt).startsWith(today)) receivedToday++
+        if (toDateInputValue(confirmedAt) === today) receivedToday++
       }
     }
     inboundStatus.value = { pending, receivedToday }
@@ -256,8 +257,7 @@ async function fetchStats() {
     for (const o of list) {
       const code = String(o?.status || '').toUpperCase()
       map[code] = (map[code] || 0) + 1
-      const reqAt = String(o?.requestedAt || '').slice(0, 10)
-      if (reqAt === today) todayRequested++
+      if (toDateInputValue(o?.requestedAt) === today) todayRequested++
     }
     storeOrderStatusBreakdown.value = STORE_ORDER_STATUS_META.map((s) => ({
       ...s,

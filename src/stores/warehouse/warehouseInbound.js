@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import { ref, computed } from 'vue'
 import { inboundApi } from '@/api/warehouse/inbound.js'
+import { toDateInputValue } from '@/utils/date.js'
 
 /**
  * WHS-005/007/008 창고 관리자 입고 store.
@@ -118,10 +119,10 @@ export const useWarehouseInboundStore = defineStore('warehouseInbound', () => {
     }
 
     if (dateFrom.value) {
-      list = list.filter((o) => (o.createdAt ?? '').slice(0, 10) >= dateFrom.value)
+      list = list.filter((o) => toDateInputValue(o.createdAt) >= dateFrom.value)
     }
     if (dateTo.value) {
-      list = list.filter((o) => (o.createdAt ?? '').slice(0, 10) <= dateTo.value)
+      list = list.filter((o) => toDateInputValue(o.createdAt) <= dateTo.value)
     }
 
     const sorted = [...list]

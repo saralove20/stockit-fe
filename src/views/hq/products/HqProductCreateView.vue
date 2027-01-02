@@ -17,6 +17,7 @@ import {
   updateProduct,
 } from '@/api/hq/productMaster.js'
 import { extractErrorMessage } from '@/api/axios.js'
+import { toDateInputValue } from '@/utils/date.js'
 
 const route = useRoute()
 const router = useRouter()
@@ -77,7 +78,7 @@ const blendCompositions = ref([
   { materialCode: 'COTTON', ratio: 50 },
   { materialCode: 'POLYESTER', ratio: 50 },
 ])
-const regDate = ref(new Date().toISOString().slice(0, 10).replaceAll('-', '.'))
+const regDate = ref(toDateInputValue(new Date()).replaceAll('-', '.'))
 const selectedColors = ref([])
 const selectedSizes = ref([])
 const currentSkus = ref([])
