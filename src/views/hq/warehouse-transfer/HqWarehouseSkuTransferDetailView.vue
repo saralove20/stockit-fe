@@ -9,6 +9,7 @@ import { useAuthStore } from '@/stores/common/auth.js'
 import { useWarehouseTransferCartStore } from '@/stores/hq/warehouseTransferCart.js'
 import { executeWarehouseTransfers, getWarehouseSkuDistribution } from '@/api/hq/inventory.js'
 import { extractErrorMessage } from '@/api/axios.js'
+import { formatDateTime } from '@/utils/date.js'
 
 const route = useRoute()
 const router = useRouter()
@@ -86,7 +87,7 @@ async function loadWarehouseRows(skuCode) {
       availableStock: Number(row.availableStock || 0),
       safetyStock: Number(row.safetyStock || 0),
       status: row.status || '정상',
-      updatedAt: row.updatedAt ? new Date(row.updatedAt).toISOString().slice(0, 16).replace('T', ' ') : '-',
+      updatedAt: formatDateTime(row.updatedAt),
     }))
   } catch (error) {
     warehouseRows.value = []

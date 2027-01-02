@@ -4,6 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 import AppLayout from '@/components/common/AppLayout.vue'
 import { roleMenus } from '@/config/roleMenus.js'
 import { deleteProductSku, getProductDetail, getProductSkus, updateProductSku } from '@/api/hq/productMaster.js'
+import { formatDate } from '@/utils/date.js'
 
 const route = useRoute()
 const router = useRouter()
@@ -187,7 +188,7 @@ onMounted(() => {
                   </select>
                   <span v-else>{{ statusLabel[sku.status] || sku.status }}</span>
                 </td>
-                <td class="px-4 py-3 text-center align-middle font-bold text-gray-500">{{ sku.updatedAt ? new Date(sku.updatedAt).toISOString().slice(0, 10) : '-' }}</td>
+                <td class="px-4 py-3 text-center align-middle font-bold text-gray-500">{{ formatDate(sku.updatedAt) }}</td>
                 <td class="px-4 py-3 align-middle">
                   <div class="flex items-center justify-center gap-1.5">
                     <template v-if="editSkuCode === sku.skuCode">

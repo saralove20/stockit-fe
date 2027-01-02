@@ -5,6 +5,7 @@ import AppLayout from '@/components/common/AppLayout.vue'
 import { roleMenus } from '@/config/roleMenus.js'
 import { getWarehouseTransferDetail } from '@/api/hq/inventory.js'
 import { extractErrorMessage } from '@/api/axios.js'
+import { formatDateTime } from '@/utils/date.js'
 import { Archive, BadgeCheck, Truck } from 'lucide-vue-next'
 
 const route = useRoute()
@@ -111,7 +112,7 @@ const loadDetail = async () => {
     const data = await getWarehouseTransferDetail(route.params.transferNo)
     record.value = {
       ...data,
-      requestedAt: data.requestedAt ? new Date(data.requestedAt).toISOString().slice(0, 16).replace('T', ' ') : '',
+      requestedAt: data.requestedAt ? formatDateTime(data.requestedAt) : '',
       statusCode: data.status,
       status: toUiStatus(data.status),
     }

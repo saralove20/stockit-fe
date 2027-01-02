@@ -5,6 +5,7 @@ import AppLayout from '@/components/common/AppLayout.vue'
 import { roleMenus } from '@/config/roleMenus.js'
 import { getWarehouseTransfers } from '@/api/hq/inventory.js'
 import { extractErrorMessage } from '@/api/axios.js'
+import { formatDateTime } from '@/utils/date.js'
 
 
 const router = useRouter()
@@ -89,7 +90,7 @@ const loadTransfers = async () => {
     const rows = await getWarehouseTransfers(params)
     transferHistoryRows.value = (rows || []).map((row) => ({
       ...row,
-      requestedAt: row.requestedAt ? new Date(row.requestedAt).toISOString().slice(0, 16).replace('T', ' ') : '',
+      requestedAt: row.requestedAt ? formatDateTime(row.requestedAt) : '',
       status: uiStatus(row.status),
     }))
   } catch (error) {

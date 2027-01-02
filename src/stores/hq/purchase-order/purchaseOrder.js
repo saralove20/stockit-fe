@@ -3,6 +3,7 @@ import { ref, computed, watch } from 'vue'
 import { purchaseOrderApi } from '@/api/hq/purchaseOrder.js'
 import { getInfrastructures } from '@/api/hq/infrastructure.js'
 import { useAuthStore } from '@/stores/common/auth.js'
+import { toDateInputValue } from '@/utils/date.js'
 import {
   VENDOR_PROCESSING_STATUSES,
   toBeCreateReq,
@@ -55,10 +56,10 @@ export const usePurchaseOrderStore = defineStore('purchaseOrder', () => {
     }
 
     if (dateFrom.value) {
-      list = list.filter((o) => (o.createdAt || '').slice(0, 10) >= dateFrom.value)
+      list = list.filter((o) => toDateInputValue(o.createdAt) >= dateFrom.value)
     }
     if (dateTo.value) {
-      list = list.filter((o) => (o.createdAt || '').slice(0, 10) <= dateTo.value)
+      list = list.filter((o) => toDateInputValue(o.createdAt) <= dateTo.value)
     }
 
     const sorted = [...list]
@@ -138,10 +139,10 @@ export const usePurchaseOrderStore = defineStore('purchaseOrder', () => {
       base = base.filter((o) => o.vendorId === vendorFilter.value)
     }
     if (dateFrom.value) {
-      base = base.filter((o) => (o.createdAt || '').slice(0, 10) >= dateFrom.value)
+      base = base.filter((o) => toDateInputValue(o.createdAt) >= dateFrom.value)
     }
     if (dateTo.value) {
-      base = base.filter((o) => (o.createdAt || '').slice(0, 10) <= dateTo.value)
+      base = base.filter((o) => toDateInputValue(o.createdAt) <= dateTo.value)
     }
     return {
       totalCount: base.length,
